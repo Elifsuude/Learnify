@@ -1444,97 +1444,512 @@ required this.lessonTitle,
 required this.lessonNumber,
 });
 String get lessonDescription {
-  final title = lessonTitle.toLowerCase();
+  final descriptions = <String, String>{
+    'Veritabanı Nedir?':
+    'Veritabanının ne olduğunu, neden kullanıldığını ve bilgilerin nasıl saklandığını öğreneceksin.',
+    'Tablo, Satır ve Sütun Kavramları':
+    'Veritabanlarında tabloların, satırların ve sütunların ne işe yaradığını öğreneceksin.',
+    'SQL Nedir?':
+    'SQL dilinin ne olduğunu ve veritabanlarıyla iletişim kurmak için nasıl kullanıldığını öğreneceksin.',
+    'SQL Server Nedir?':
+    'Microsoft SQL Server sistemini ve veritabanı yönetimindeki görevini tanıyacaksın.',
+    'SQL Server Management Studio (SSMS)':
+    'SSMS arayüzünü, sorgu penceresini ve veritabanı bağlantısını tanıyacaksın.',
+    'İlk Veritabanımızı Oluşturalım':
+    'İlk veritabanını oluşturmayı ve SQL Server üzerinde kullanmayı öğreneceksin.',
+    'CREATE DATABASE Komutu':
+    'CREATE DATABASE komutuyla yeni bir veritabanı oluşturmayı öğreneceksin.',
+    'CREATE TABLE Komutu':
+    'CREATE TABLE komutuyla veritabanı içinde tablolar oluşturmayı öğreneceksin.',
+    'Veri Türleri':
+    'SQL Server veri türlerini ve hangi veriler için kullanıldıklarını öğreneceksin.',
+    'INSERT INTO Komutu':
+    'INSERT INTO komutuyla tablolara yeni kayıtlar eklemeyi öğreneceksin.',
+    'SELECT Komutu':
+    'SELECT komutuyla tablolardaki verileri görüntülemeyi öğreneceksin.',
+    'WHERE Komutu':
+    'WHERE koşuluyla istediğin özellikteki kayıtları filtrelemeyi öğreneceksin.',
+    'ORDER BY Komutu':
+    'ORDER BY ile sorgu sonuçlarını artan veya azalan şekilde sıralayacaksın.',
+    'DISTINCT Komutu':
+    'DISTINCT ile tekrar eden kayıtları sonuçlardan çıkarmayı öğreneceksin.',
+    'UPDATE Komutu':
+    'UPDATE komutuyla tablolardaki mevcut kayıtları güncelleyeceksin.',
+    'DELETE Komutu':
+    'DELETE komutuyla tablolardan belirli kayıtları sileceksin.',
+    'LIKE Operatörü':
+    'LIKE operatörüyle belirli karakter veya kelimeleri içeren kayıtları arayacaksın.',
+    'IN ve BETWEEN Operatörleri':
+    'IN ve BETWEEN kullanarak birden fazla değeri veya belirli aralıkları filtreleyeceksin.',
+    'COUNT, SUM ve AVG Fonksiyonları':
+    'COUNT, SUM ve AVG fonksiyonlarıyla sayma, toplama ve ortalama hesaplamaları yapacaksın.',
+    'MIN ve MAX Fonksiyonları':
+    'MIN ve MAX fonksiyonlarıyla en küçük ve en büyük değerleri bulacaksın.',
+    'GROUP BY Komutu':
+    'GROUP BY ile kayıtları belirli alanlara göre gruplandıracaksın.',
+    'HAVING Komutu':
+    'HAVING ile gruplandırılmış veriler üzerinde koşul uygulayacaksın.',
+    'JOIN İşlemleri':
+    'JOIN kullanarak birden fazla tablodaki ilişkili verileri birleştireceksin.',
+    'Alt Sorgular (Subquery)':
+    'Bir SQL sorgusunun içinde başka bir sorgu kullanmayı öğreneceksin.',
+    'İleri Seviye JOIN İşlemleri':
+    'INNER JOIN, LEFT JOIN, RIGHT JOIN ve FULL JOIN işlemlerini daha ayrıntılı öğreneceksin.',
+    'VIEW Kullanımı':
+    'VIEW ile sorgularını sanal tablolar olarak kaydetmeyi öğreneceksin.',
+    'Stored Procedures':
+    'Stored Procedure oluşturarak tekrar kullanılabilir SQL komutları hazırlayacaksın.',
+    'Transaction İşlemleri':
+    'Transaction ile birden fazla veritabanı işlemini kontrollü şekilde yöneteceksin.',
+    'Index Kavramı':
+    'Index yapısının sorgu performansını nasıl etkilediğini öğreneceksin.',
+    'Öğrenci Otomasyonu Projesi':
+    'Öğrenci otomasyonu projesinde öğrendiğin SQL komutlarını birlikte kullanacaksın.',
+  };
 
-  if (title.contains('sql nedir')) {
-    return 'SQL, veritabanlarında bulunan verileri yönetmek ve sorgulamak için kullanılan bir dildir.';
-  }
-
-  if (title.contains('sql server')) {
-    return 'SQL Server, Microsoft tarafından geliştirilen ilişkisel bir veritabanı yönetim sistemidir.';
-  }
-
-  if (title.contains('create table')) {
-    return 'CREATE TABLE komutu, veritabanı içerisinde yeni bir tablo oluşturmak için kullanılır.';
-  }
-
-  if (title.contains('insert')) {
-    return 'INSERT INTO komutu, oluşturduğumuz tablolara yeni kayıtlar eklememizi sağlar.';
-  }
-
-  if (title.contains('select')) {
-    return 'SELECT komutu, veritabanındaki tablolardan istediğimiz bilgileri listelemek için kullanılır.';
-  }
-
-  if (title.contains('where')) {
-    return 'WHERE komutu, belirli koşullara uyan kayıtları filtrelemek için kullanılır.';
-  }
-
-  if (title.contains('order by')) {
-    return 'ORDER BY komutu, verileri belirlediğimiz sütuna göre sıralamamızı sağlar.';
-  }
-
-  return 'Veritabanlarının ne olduğunu, neden kullanıldığını ve nasıl çalıştığını öğreneceksin.';
+  return descriptions[lessonTitle] ??
+      'Bu derste $lessonTitle konusunu örneklerle öğreneceksin.';
 }
-List<Map<String, String>> get lessonContent {
-  final title = lessonTitle.toLowerCase();
 
-  if (title.contains('sql nedir')) {
-    return [
+List<Map<String, String>> get lessonContent {
+  final contents = <String, List<Map<String, String>>>{
+    'Veritabanı Nedir?': [
+      {
+        'title': '1. Veritabanı nedir?',
+        'description': 'Veritabanı, bilgilerin düzenli bir şekilde saklandığı ve gerektiğinde erişilebildiği yapıdır. Örneğin bir okulun öğrenci bilgileri veritabanında tutulabilir.',
+      },
+      {
+        'title': '2. Neden kullanılır?',
+        'description': 'Bilgileri düzenlemek, aramak, güncellemek ve gerektiğinde silmek için kullanılır. Böylece büyük miktarda bilgi daha kolay yönetilir.',
+      },
+      {
+        'title': '3. Günlük hayattan örnek',
+        'description': 'Bir okul sisteminde öğrencilerin numarası, adı, soyadı ve notları saklanabilir. Bu bilgiler bir veritabanında tutulur.',
+      },
+    ],
+    'Tablo, Satır ve Sütun Kavramları': [
+      {
+        'title': '1. Tablo nedir?',
+        'description': 'Tablo, veritabanındaki bilgilerin satır ve sütunlar halinde tutulduğu yapıdır. Örneğin Ogrenciler tablosu öğrenci bilgilerini saklar.',
+      },
+      {
+        'title': '2. Satır ve sütun nedir?',
+        'description': 'Sütun, tutulacak bilgi türünü belirtir. Satır ise tek bir kaydı temsil eder. Örneğin Ad bir sütundur, Ali isimli öğrenci bir satırdır.',
+      },
+      {
+        'title': '3. Örnek tablo',
+        'description': 'Ogrenciler tablosunda Id, Ad ve Yas sütunları bulunabilir. Her öğrenci bu tabloda ayrı bir satır olarak yer alır.',
+      },
+    ],
+    'SQL Nedir?': [
       {
         'title': '1. SQL nedir?',
-        'description': 'SQL, veritabanlarıyla iletişim kurmamızı sağlayan bir dildir. Verileri listelemek, eklemek, silmek ve güncellemek için kullanılır.',
+        'description': 'SQL, ilişkisel veritabanlarında veri oluşturmak, okumak, güncellemek ve silmek için kullanılan sorgulama dilidir.',
       },
       {
         'title': '2. SQL ne işe yarar?',
-        'description': 'Veritabanındaki bilgileri yönetmemizi sağlar. Örneğin öğrencileri listeleyebilir veya belirli bir öğrenciyi arayabiliriz.',
+        'description': 'Veritabanına hangi işlemi yapmak istediğimizi SQL komutlarıyla bildiririz. Örneğin SELECT verileri görüntüler.',
       },
       {
-        'title': '3. SQL komutları',
-        'description': 'SELECT verileri listeler. INSERT INTO veri ekler. UPDATE veriyi günceller. DELETE veri siler.',
+        'title': '3. Küçük bir örnek',
+        'description': 'SELECT * FROM Ogrenciler; komutu Ogrenciler tablosundaki bütün sütunları ve kayıtları listeler.',
       },
-      {
-        'title': '4. Küçük bir örnek',
-        'description': 'SELECT * FROM Ogrenciler; komutu Ogrenciler tablosundaki bütün kayıtları listeler.',
-      },
-    ];
-  }
-
-  if (title.contains('sql server')) {
-    return [
+    ],
+    'SQL Server Nedir?': [
       {
         'title': '1. SQL Server nedir?',
-        'description': 'SQL Server, Microsoft tarafından geliştirilen ilişkisel bir veritabanı yönetim sistemidir.',
+        'description': 'Microsoft SQL Server, ilişkisel veritabanlarını oluşturmak ve yönetmek için kullanılan bir veritabanı yönetim sistemidir.',
       },
       {
         'title': '2. Ne işe yarar?',
-        'description': 'Verileri saklamak, düzenlemek, sorgulamak ve yönetmek için kullanılır.',
+        'description': 'Verileri saklamamızı, sorgulamamızı, güncellememizi ve güvenli şekilde yönetmemizi sağlar.',
       },
       {
-        'title': '3. SSMS nedir?',
-        'description': 'SQL Server Management Studio, SQL Server üzerinde işlemler yapmamızı sağlayan yönetim aracıdır.',
+        'title': '3. SQL ile ilişkisi',
+        'description': 'SQL sorguları kullanarak SQL Server üzerindeki veritabanlarıyla iletişim kurabiliriz.',
+      },
+    ],
+    'SQL Server Management Studio (SSMS)': [
+      {
+        'title': '1. SSMS nedir?',
+        'description': 'SQL Server Management Studio, SQL Server veritabanlarını grafiksel bir arayüz üzerinden yönetmemizi sağlayan araçtır.',
       },
       {
-        'title': '4. Küçük bir örnek',
-        'description': 'Bir okulun öğrenci bilgilerini SQL Server üzerinde saklayabilir ve gerektiğinde sorgulayabiliriz.',
+        'title': '2. Ne işe yarar?',
+        'description': 'Veritabanlarını görüntüleyebilir, tablolar oluşturabilir ve New Query penceresinde SQL komutları çalıştırabiliriz.',
       },
-    ];
-  }
+      {
+        'title': '3. İlk kullanım',
+        'description': 'SQL Server bağlantısı kurulduktan sonra Object Explorer bölümünden veritabanlarını görebilir, New Query seçeneğiyle sorgu yazabilirsin.',
+      },
+    ],
+    'İlk Veritabanımızı Oluşturalım': [
+      {
+        'title': '1. İlk veritabanımız',
+        'description': 'Örneklerimizde okul bilgilerini saklamak için OkulDB adında bir veritabanı oluşturacağız.',
+      },
+      {
+        'title': '2. Oluşturma komutu',
+        'description': 'CREATE DATABASE OkulDB; komutu OkulDB isimli yeni bir veritabanı oluşturur.',
+      },
+      {
+        'title': '3. Kontrol etme',
+        'description': 'Komutu çalıştırdıktan sonra Object Explorer bölümündeki Databases klasörünü yenileyerek OkulDB veritabanını görebilirsin.',
+      },
+    ],
+    'CREATE DATABASE Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'CREATE DATABASE komutu yeni bir veritabanı oluşturmak için kullanılır.',
+      },
+      {
+        'title': '2. Kullanımı',
+        'description': 'Önce CREATE DATABASE yazılır, ardından oluşturulacak veritabanının adı belirtilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE DATABASE OkulDB; komutu OkulDB isimli veritabanını oluşturur.',
+      },
+    ],
+    'CREATE TABLE Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'CREATE TABLE komutu, veritabanı içerisinde yeni bir tablo oluşturur.',
+      },
+      {
+        'title': '2. Sütunları belirleme',
+        'description': 'Tablo oluştururken sütun adlarını ve veri türlerini belirtiriz. Örneğin Id INT, Ad NVARCHAR(50) olabilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE TABLE Ogrenciler (Id INT, Ad NVARCHAR(50)); komutu iki sütunlu bir tablo oluşturur.',
+      },
+    ],
+    'Veri Türleri': [
+      {
+        'title': '1. Veri türü nedir?',
+        'description': 'Veri türleri, bir sütunda hangi türde bilginin saklanabileceğini belirler.',
+      },
+      {
+        'title': '2. Sık kullanılan türler',
+        'description': 'INT tam sayılar, DECIMAL ondalıklı sayılar, NVARCHAR metinler, DATE tarihler için kullanılır.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE TABLE Ogrenciler (Id INT, Ad NVARCHAR(50), DogumTarihi DATE);',
+      },
+    ],
+    'INSERT INTO Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'INSERT INTO komutu tabloya yeni kayıt eklemek için kullanılır.',
+      },
+      {
+        'title': '2. Kullanımı',
+        'description': 'Önce tablo adı, ardından değer eklenecek sütunlar yazılır. VALUES bölümünde eklenecek bilgiler belirtilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': "INSERT INTO Ogrenciler (Id, Ad) VALUES (1, N'Ayşe');",
+      },
+    ],
+    'SELECT Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'SELECT komutu tablolardaki verileri görüntülemek için kullanılır.',
+      },
+      {
+        'title': '2. Yıldız (*) işareti',
+        'description': 'SELECT * ifadesi tablodaki bütün sütunları seçer. Belirli sütunları seçmek için sütun adlarını yazabilirsin.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT Ad, Yas FROM Ogrenciler; komutu yalnızca Ad ve Yas sütunlarını listeler.',
+      },
+    ],
+    'WHERE Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'WHERE, sorgu sonuçlarını belirli bir koşula göre filtreler.',
+      },
+      {
+        'title': '2. Karşılaştırma operatörleri',
+        'description': '= eşittir, > büyüktür, < küçüktür, >= büyük veya eşittir, <= küçük veya eşittir anlamına gelir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT * FROM Ogrenciler WHERE Yas > 18; komutu yaşı 18’den büyük öğrencileri listeler.',
+      },
+    ],
+    'ORDER BY Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'ORDER BY, sorgu sonuçlarını belirli bir sütuna göre sıralar.',
+      },
+      {
+        'title': '2. ASC ve DESC',
+        'description': 'ASC küçükten büyüğe veya A’dan Z’ye sıralar. DESC büyükten küçüğe veya Z’den A’ya sıralar.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT * FROM Ogrenciler ORDER BY Ad ASC; komutu öğrencileri ada göre alfabetik sıralar.',
+      },
+    ],
+    'DISTINCT Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'DISTINCT, sorgu sonucundaki tekrar eden değerleri tekilleştirir.',
+      },
+      {
+        'title': '2. Kullanımı',
+        'description': 'SELECT kelimesinden sonra DISTINCT yazılır ve ardından tekilleştirmek istediğin sütun belirtilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT DISTINCT Sehir FROM Ogrenciler; komutu şehirleri tekrar etmeden listeler.',
+      },
+    ],
+    'UPDATE Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'UPDATE, tabloda bulunan mevcut kayıtların değerlerini değiştirmek için kullanılır.',
+      },
+      {
+        'title': '2. SET ve WHERE',
+        'description': 'SET değiştirilecek sütunu ve yeni değeri belirtir. WHERE ise hangi kayıtların değişeceğini seçer.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': "UPDATE Ogrenciler SET Ad = N'Zeynep' WHERE Id = 1;",
+      },
+    ],
+    'DELETE Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'DELETE, tablodan kayıt silmek için kullanılır.',
+      },
+      {
+        'title': '2. WHERE kullanımı',
+        'description': 'WHERE ile hangi kayıtların silineceğini belirleyebilirsin. WHERE kullanılmazsa tablodaki tüm kayıtlar silinebilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'DELETE FROM Ogrenciler WHERE Id = 1; komutu Id değeri 1 olan kaydı siler.',
+      },
+    ],
+    'LIKE Operatörü': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'LIKE, metinlerde belirli bir karakter veya desen aramak için kullanılır.',
+      },
+      {
+        'title': '2. Joker karakterler',
+        'description': '% sıfır veya daha fazla karakteri, _ ise tek bir karakteri temsil eder.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': "SELECT * FROM Ogrenciler WHERE Ad LIKE N'A%'; komutu A harfiyle başlayan adları bulur.",
+      },
+    ],
+    'IN ve BETWEEN Operatörleri': [
+      {
+        'title': '1. IN operatörü',
+        'description': 'IN, bir sütunun birden fazla belirtilen değerden biri olup olmadığını kontrol eder.',
+      },
+      {
+        'title': '2. BETWEEN operatörü',
+        'description': 'BETWEEN, belirli iki değer arasındaki kayıtları seçer. Sınır değerleri de kapsar.',
+      },
+      {
+        'title': '3. Örnekler',
+        'description': "SELECT * FROM Ogrenciler WHERE Sehir IN (N'Ankara', N'İzmir'); WHERE Yas BETWEEN 18 AND 25;",
+      },
+    ],
+    'COUNT, SUM ve AVG Fonksiyonları': [
+      {
+        'title': '1. COUNT',
+        'description': 'COUNT, belirtilen kayıtların sayısını hesaplar.',
+      },
+      {
+        'title': '2. SUM ve AVG',
+        'description': 'SUM sayısal değerleri toplar. AVG ise sayısal değerlerin ortalamasını hesaplar.',
+      },
+      {
+        'title': '3. Örnekler',
+        'description': 'SELECT COUNT(*) FROM Ogrenciler; kayıt sayısını bulur. SELECT AVG(Not) FROM Ogrenciler; not ortalamasını hesaplar.',
+      },
+    ],
+    'MIN ve MAX Fonksiyonları': [
+      {
+        'title': '1. MIN fonksiyonu',
+        'description': 'MIN, bir sütundaki en küçük değeri bulur.',
+      },
+      {
+        'title': '2. MAX fonksiyonu',
+        'description': 'MAX, bir sütundaki en büyük değeri bulur.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT MIN(Not), MAX(Not) FROM Ogrenciler; en düşük ve en yüksek notu getirir.',
+      },
+    ],
+    'GROUP BY Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'GROUP BY, aynı değere sahip kayıtları gruplandırır.',
+      },
+      {
+        'title': '2. Fonksiyonlarla kullanımı',
+        'description': 'Genellikle COUNT, SUM ve AVG gibi toplama fonksiyonlarıyla birlikte kullanılır.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT Sehir, COUNT(*) FROM Ogrenciler GROUP BY Sehir; her şehirde kaç öğrenci olduğunu gösterir.',
+      },
+    ],
+    'HAVING Komutu': [
+      {
+        'title': '1. Komutun amacı',
+        'description': 'HAVING, GROUP BY ile oluşturulan gruplara koşul uygulamak için kullanılır.',
+      },
+      {
+        'title': '2. WHERE ile farkı',
+        'description': 'WHERE gruplandırma öncesinde kayıtları filtreler. HAVING ise gruplandırma sonrasında grupları filtreler.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT Sehir, COUNT(*) FROM Ogrenciler GROUP BY Sehir HAVING COUNT(*) > 2;',
+      },
+    ],
+    'JOIN İşlemleri': [
+      {
+        'title': '1. JOIN nedir?',
+        'description': 'JOIN, ortak veya ilişkili sütunlar üzerinden birden fazla tablodaki verileri birleştirir.',
+      },
+      {
+        'title': '2. INNER JOIN',
+        'description': 'INNER JOIN yalnızca iki tabloda eşleşen kayıtları getirir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT * FROM Ogrenciler INNER JOIN Bolumler ON Ogrenciler.BolumId = Bolumler.Id;',
+      },
+    ],
+    'Alt Sorgular (Subquery)': [
+      {
+        'title': '1. Alt sorgu nedir?',
+        'description': 'Alt sorgu, başka bir SQL sorgusunun içerisinde çalışan sorgudur.',
+      },
+      {
+        'title': '2. Nerede kullanılır?',
+        'description': 'SELECT, WHERE ve FROM gibi bölümlerde kullanılabilir. Genellikle dış sorguya bilgi sağlamak için yazılır.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT * FROM Ogrenciler WHERE Not > (SELECT AVG(Not) FROM Ogrenciler);',
+      },
+    ],
+    'İleri Seviye JOIN İşlemleri': [
+      {
+        'title': '1. LEFT JOIN',
+        'description': 'Sol tablodaki bütün kayıtları, sağ tablodaki eşleşen kayıtlarla birlikte getirir. Eşleşme yoksa sağ taraftaki alanlar NULL olur.',
+      },
+      {
+        'title': '2. RIGHT ve FULL JOIN',
+        'description': 'RIGHT JOIN sağ tablodaki bütün kayıtları getirir. FULL JOIN ise her iki tablodaki eşleşen ve eşleşmeyen kayıtları getirir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'SELECT * FROM Ogrenciler LEFT JOIN Bolumler ON Ogrenciler.BolumId = Bolumler.Id;',
+      },
+    ],
+    'VIEW Kullanımı': [
+      {
+        'title': '1. VIEW nedir?',
+        'description': 'VIEW, bir sorgunun sonucunu sanal tablo gibi kullanmamızı sağlayan veritabanı nesnesidir.',
+      },
+      {
+        'title': '2. Ne işe yarar?',
+        'description': 'Sık kullanılan sorguları yeniden yazmadan kullanmayı ve belirli sütunları kullanıcıya göstermeyi kolaylaştırabilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE VIEW OgrenciListesi AS SELECT Id, Ad FROM Ogrenciler;',
+      },
+    ],
+    'Stored Procedures': [
+      {
+        'title': '1. Stored Procedure nedir?',
+        'description': 'Stored Procedure, veritabanında saklanan ve gerektiğinde çalıştırılabilen SQL komutları bütünüdür.',
+      },
+      {
+        'title': '2. Ne işe yarar?',
+        'description': 'Tekrar kullanılan işlemleri düzenli hale getirir. Parametre alarak farklı değerlerle çalışabilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE PROCEDURE TumOgrenciler AS SELECT * FROM Ogrenciler; komutu bir prosedür oluşturur.',
+      },
+    ],
+    'Transaction İşlemleri': [
+      {
+        'title': '1. Transaction nedir?',
+        'description': 'Transaction, bir veya birden fazla veritabanı işlemini tek bir işlem grubu olarak yönetir.',
+      },
+      {
+        'title': '2. COMMIT ve ROLLBACK',
+        'description': 'COMMIT işlemleri kalıcı hale getirir. ROLLBACK ise henüz onaylanmamış işlemleri geri alır.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'BEGIN TRANSACTION; UPDATE Ogrenciler SET Not = 90 WHERE Id = 1; COMMIT;',
+      },
+    ],
+    'Index Kavramı': [
+      {
+        'title': '1. Index nedir?',
+        'description': 'Index, tablodaki verilere daha hızlı erişmeye yardımcı olan veritabanı yapısıdır.',
+      },
+      {
+        'title': '2. Ne işe yarar?',
+        'description': 'Uygun sütunlarda sorgu performansını artırabilir. Ancak gereksiz index kullanımı ek depolama ve güncelleme maliyeti oluşturabilir.',
+      },
+      {
+        'title': '3. Örnek',
+        'description': 'CREATE INDEX IX_Ogrenciler_Ad ON Ogrenciler(Ad); komutu Ad sütunu için index oluşturur.',
+      },
+    ],
+    'Öğrenci Otomasyonu Projesi': [
+      {
+        'title': '1. Projenin amacı',
+        'description': 'Öğrenci otomasyonu; öğrencileri, bölümleri ve notları veritabanında düzenli şekilde yönetmek için hazırlanır.',
+      },
+      {
+        'title': '2. Tablolarımız',
+        'description': 'Öğrenciler, Bölümler ve Notlar gibi tablolar oluşturabiliriz. Tablolar arasında ilişkiler kurabiliriz.',
+      },
+      {
+        'title': '3. Kullanacağımız komutlar',
+        'description': 'CREATE TABLE, INSERT, SELECT, UPDATE, DELETE ve JOIN komutlarını bir arada kullanarak öğrenci kayıtlarını yönetebiliriz.',
+      },
+    ],
+  };
 
-  return [
-    {
-      'title': '1. Konunun amacı',
-      'description': '$lessonTitle konusunun temel amacını ve veritabanlarında nasıl kullanıldığını öğreneceksin.',
-    },
-    {
-      'title': '2. Nasıl kullanılır?',
-      'description': 'Bu komut, SQL sorgularında belirli işlemleri gerçekleştirmek için kullanılır.',
-    },
-    {
-      'title': '3. Küçük bir örnek',
-      'description': 'SELECT * FROM Ogrenciler;',
-    },
-  ];
+  return contents[lessonTitle] ??
+      [
+        {
+          'title': '1. Konunun amacı',
+          'description': '$lessonTitle konusunun temel kullanım amacını öğreneceksin.',
+        },
+        {
+          'title': '2. Nasıl kullanılır?',
+          'description': 'Bu konu SQL sorgularında belirli işlemleri gerçekleştirmek için kullanılır.',
+        },
+        {
+          'title': '3. Küçük bir örnek',
+          'description': 'SELECT * FROM Ogrenciler;',
+        },
+      ];
 }
 @override
 Widget build(BuildContext context) {
@@ -1701,115 +2116,62 @@ child: Text(answer),
 }
 }
 
+
 class SqlQuizCard extends StatefulWidget {
-  const SqlQuizCard({super.key});
+  final String lessonTitle;
+
+  const SqlQuizCard({
+    super.key,
+    required this.lessonTitle,
+  });
 
   @override
   State<SqlQuizCard> createState() => _SqlQuizCardState();
 }
 
 class _SqlQuizCardState extends State<SqlQuizCard> {
-  int _currentQuestion = 0;
-  int _score = 0;
-  int? _selectedAnswer;
+  int currentQuestion = 0;
+  int score = 0;
+  int? selectedAnswer;
 
-  final List<Map<String, dynamic>> _questions = [
-    {
-      'question': 'Veritabanının temel amacı nedir?',
-      'options': [
-        'Bilgisayarı hızlandırmak',
-        'Bilgileri düzenli saklamak ve yönetmek',
-        'Ekran parlaklığını artırmak',
-        'İnternet bağlantısı sağlamak',
-      ],
-      'answer': 1,
-      'explanation':
-      'Veritabanları bilgileri düzenli saklamamızı, bulmamızı ve yönetmemizi sağlar.',
-    },
-    {
-      'question': 'Aşağıdakilerden hangisi veritabanına örnektir?',
-      'options': [
-        'Öğrenci kayıt sistemi',
-        'Bilgisayarın duvar kâğıdı',
-        'Ekran parlaklığı',
-        'Klavye ışığı',
-      ],
-      'answer': 0,
-      'explanation':
-      'Öğrenci kayıt sisteminde öğrenci bilgileri düzenli olarak saklanır.',
-    },
-    {
-      'question': 'Bir okul veritabanında hangisi saklanabilir?',
-      'options': [
-        'Öğrenci numarası',
-        'Öğrencinin sınav notu',
-        'Öğrencinin adı',
-        'Hepsi',
-      ],
-      'answer': 3,
-      'explanation':
-      'Öğrenci numarası, adı ve sınav notu veritabanında saklanabilir.',
-    },
-    {
-      'question': 'Veritabanı kullanmanın avantajı hangisidir?',
-      'options': [
-        'Bilgileri kaybetmek',
-        'Bilgilere daha düzenli ulaşmak',
-        'Bilgisayarı kapatmak',
-        'Ekran görüntüsünü değiştirmek',
-      ],
-      'answer': 1,
-      'explanation':
-      'Veritabanları bilgileri düzenli tutar ve ihtiyaç duyulduğunda ulaşmayı kolaylaştırır.',
-    },
-    {
-      'question': 'SQL hangi amaçla kullanılır?',
-      'options': [
-        'Resim çizmek',
-        'Video düzenlemek',
-        'Veritabanındaki verileri yönetmek',
-        'Bilgisayarın sesini artırmak',
-      ],
-      'answer': 2,
-      'explanation':
-      'SQL, veritabanlarındaki verileri sorgulamak ve yönetmek için kullanılan bir dildir.',
-    },
-  ];
+  List<Map<String, dynamic>> get questions {
+    return SqlLessonActivityInfo.getQuestions(widget.lessonTitle);
+  }
 
-  void _selectAnswer(int index) {
-    if (_selectedAnswer != null) return;
+  void selectAnswer(int index) {
+    if (selectedAnswer != null) return;
 
     setState(() {
-      _selectedAnswer = index;
+      selectedAnswer = index;
 
-      if (index == _questions[_currentQuestion]['answer']) {
-        _score++;
+      if (index == questions[currentQuestion]['answer']) {
+        score++;
       }
     });
   }
 
-  void _nextQuestion() {
+  void nextQuestion() {
     setState(() {
-      _currentQuestion++;
-      _selectedAnswer = null;
+      currentQuestion++;
+      selectedAnswer = null;
     });
   }
 
-  void _restartQuiz() {
+  void restartQuiz() {
     setState(() {
-      _currentQuestion = 0;
-      _score = 0;
-      _selectedAnswer = null;
+      currentQuestion = 0;
+      score = 0;
+      selectedAnswer = null;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_currentQuestion >= _questions.length) {
-      return _buildResult();
+    if (currentQuestion >= questions.length) {
+      return buildResult();
     }
 
-    final question = _questions[_currentQuestion];
+    final question = questions[currentQuestion];
     final options = question['options'] as List<String>;
     final correctAnswer = question['answer'] as int;
 
@@ -1835,7 +2197,7 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                   ),
                 ),
                 Text(
-                  'Soru ${_currentQuestion + 1}/5',
+                  'Soru ${currentQuestion + 1}/5',
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 13,
@@ -1843,13 +2205,19 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 ),
               ],
             ),
-
+            const SizedBox(height: 8),
+            Text(
+              widget.lessonTitle,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 13,
+              ),
+            ),
             const SizedBox(height: 12),
-
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: LinearProgressIndicator(
-                value: (_currentQuestion + 1) / _questions.length,
+                value: (currentQuestion + 1) / questions.length,
                 minHeight: 7,
                 backgroundColor: Colors.white12,
                 valueColor: const AlwaysStoppedAnimation<Color>(
@@ -1857,28 +2225,25 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 ),
               ),
             ),
-
             const SizedBox(height: 20),
-
             Text(
               question['question'] as String,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
+                height: 1.5,
               ),
             ),
-
             const SizedBox(height: 16),
-
             ...List.generate(options.length, (index) {
-              final isSelected = _selectedAnswer == index;
+              final isSelected = selectedAnswer == index;
               final isCorrect = index == correctAnswer;
 
               Color borderColor = Colors.white24;
               Color backgroundColor = Colors.transparent;
 
-              if (_selectedAnswer != null && isCorrect) {
+              if (selectedAnswer != null && isCorrect) {
                 borderColor = Colors.greenAccent;
                 backgroundColor = Colors.green.withValues(alpha: 0.12);
               } else if (isSelected && !isCorrect) {
@@ -1891,7 +2256,9 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 child: SizedBox(
                   width: double.infinity,
                   child: OutlinedButton(
-                    onPressed: () => _selectAnswer(index),
+                    onPressed: selectedAnswer == null
+                        ? () => selectAnswer(index)
+                        : null,
                     style: OutlinedButton.styleFrom(
                       alignment: Alignment.centerLeft,
                       padding: const EdgeInsets.all(14),
@@ -1912,15 +2279,13 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 ),
               );
             }),
-
-            if (_selectedAnswer != null) ...[
+            if (selectedAnswer != null) ...[
               const SizedBox(height: 8),
-
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(
-                  color: _selectedAnswer == correctAnswer
+                  color: selectedAnswer == correctAnswer
                       ? Colors.green.withValues(alpha: 0.13)
                       : Colors.red.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(12),
@@ -1929,11 +2294,11 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _selectedAnswer == correctAnswer
+                      selectedAnswer == correctAnswer
                           ? 'Doğru cevap!'
                           : 'Bu cevap doğru değil.',
                       style: TextStyle(
-                        color: _selectedAnswer == correctAnswer
+                        color: selectedAnswer == correctAnswer
                             ? Colors.greenAccent
                             : Colors.redAccent,
                         fontWeight: FontWeight.bold,
@@ -1950,20 +2315,18 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 14),
-
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                  onPressed: _nextQuestion,
+                  onPressed: nextQuestion,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryColor,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.all(14),
                   ),
                   child: Text(
-                    _currentQuestion == _questions.length - 1
+                    currentQuestion == questions.length - 1
                         ? 'Sonuçları Gör'
                         : 'Sonraki Soru',
                   ),
@@ -1976,8 +2339,8 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
     );
   }
 
-  Widget _buildResult() {
-    final percentage = (_score / _questions.length * 100).round();
+  Widget buildResult() {
+    final percentage = (score / questions.length * 100).round();
 
     return Card(
       color: Colors.white.withValues(alpha: 0.08),
@@ -1994,7 +2357,6 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
               size: 55,
             ),
             const SizedBox(height: 15),
-
             const Text(
               'Test Tamamlandı!',
               style: TextStyle(
@@ -2003,9 +2365,7 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-
             const SizedBox(height: 15),
-
             Text(
               '%$percentage',
               style: const TextStyle(
@@ -2014,21 +2374,18 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                 fontWeight: FontWeight.bold,
               ),
             ),
-
             Text(
-              '$_score / ${_questions.length} doğru cevap',
+              '$score / ${questions.length} doğru cevap',
               style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 16,
               ),
             ),
-
             const SizedBox(height: 20),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _restartQuiz,
+                onPressed: restartQuiz,
                 icon: const Icon(Icons.refresh),
                 label: const Text('Testi Yeniden Çöz'),
                 style: ElevatedButton.styleFrom(
@@ -2044,8 +2401,15 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
     );
   }
 }
+
+
 class SqlPracticeCard extends StatefulWidget {
-  const SqlPracticeCard({super.key});
+  final String lessonTitle;
+
+  const SqlPracticeCard({
+    super.key,
+    required this.lessonTitle,
+  });
 
   @override
   State<SqlPracticeCard> createState() =>
@@ -2053,18 +2417,70 @@ class SqlPracticeCard extends StatefulWidget {
 }
 
 class _SqlPracticeCardState extends State<SqlPracticeCard> {
-  int? selectedAnswer;
-  bool isChecked = false;
+  late List<bool> completed;
+  bool isLoading = true;
 
-  final List<String> options = [
-    'Metin belgesi',
-    'Veritabanı',
-    'Resim dosyası',
-    'Müzik dosyası',
-  ];
+  String get storageKey => 'sql_tasks_${widget.lessonTitle}';
+
+  @override
+  void initState() {
+    super.initState();
+    completed = List<bool>.filled(5, false);
+    loadTasks();
+  }
+
+  Future<void> loadTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedTasks = prefs.getStringList(storageKey);
+
+    if (!mounted) return;
+
+    setState(() {
+      if (savedTasks != null && savedTasks.length == 5) {
+        completed = savedTasks.map((item) => item == 'true').toList();
+      }
+      isLoading = false;
+    });
+  }
+
+  Future<void> saveTasks() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setStringList(
+      storageKey,
+      completed.map((item) => item.toString()).toList(),
+    );
+  }
+
+  Future<void> updateTask(int index, bool value) async {
+    setState(() {
+      completed[index] = value;
+    });
+
+    await saveTasks();
+  }
+
+  Future<void> resetTasks() async {
+    setState(() {
+      completed = List<bool>.filled(5, false);
+    });
+
+    await saveTasks();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final tasks = SqlLessonActivityInfo.getTasks(widget.lessonTitle);
+
+    final completedCount =
+        completed.where((item) => item).length;
+
+    if (isLoading) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
+
     return Card(
       color: Colors.white.withValues(alpha: 0.08),
       shape: RoundedRectangleBorder(
@@ -2084,7 +2500,7 @@ class _SqlPracticeCardState extends State<SqlPracticeCard> {
                 ),
                 SizedBox(width: 8),
                 Text(
-                  'Alıştırma 1',
+                  'Mini Görevler',
                   style: TextStyle(
                     color: Color(0xFFB5A8FF),
                     fontSize: 18,
@@ -2093,119 +2509,95 @@ class _SqlPracticeCardState extends State<SqlPracticeCard> {
                 ),
               ],
             ),
-            const SizedBox(height: 15),
-            const Text(
-              'Bir okulda öğrencilerin ad, soyad ve '
-                  'öğrenci numaralarının saklanması gerekiyor. '
-                  'Bu bilgileri düzenli şekilde saklamak için '
-                  'ne kullanmalıyız?',
-              style: TextStyle(
+            const SizedBox(height: 10),
+            Text(
+              widget.lessonTitle,
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 14,
+              ),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              '$completedCount / ${tasks.length} görev tamamlandı',
+              style: const TextStyle(
                 color: Colors.white,
-                fontSize: 15,
-                height: 1.5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: LinearProgressIndicator(
+                value: tasks.isEmpty ? 0 : completedCount / tasks.length,
+                minHeight: 8,
+                backgroundColor: Colors.white12,
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  primaryColor,
+                ),
               ),
             ),
             const SizedBox(height: 15),
-            ...List.generate(options.length, (index) {
-              final isSelected = selectedAnswer == index;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 9),
-                child: InkWell(
+            ...List.generate(tasks.length, (index) {
+              return Container(
+                margin: const EdgeInsets.only(bottom: 10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.04),
                   borderRadius: BorderRadius.circular(12),
-                  onTap: isChecked
-                      ? null
-                      : () {
-                    setState(() {
-                      selectedAnswer = index;
-                    });
-                  },
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? primaryColor.withValues(alpha: 0.18)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: isSelected
-                            ? primaryColor
-                            : Colors.white24,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          isSelected
-                              ? Icons.radio_button_checked
-                              : Icons.radio_button_unchecked,
-                          color: primaryColor,
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            options[index],
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ),
-                      ],
+                  border: Border.all(
+                    color: Colors.white24,
+                  ),
+                ),
+                child: CheckboxListTile(
+                  value: index < completed.length
+                      ? completed[index]
+                      : false,
+                  activeColor: primaryColor,
+                  checkColor: Colors.white,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(
+                    'Görev ${index + 1}',
+                    style: const TextStyle(
+                      color: Color(0xFFB5A8FF),
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
+                  subtitle: Text(
+                    tasks[index],
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      height: 1.5,
+                    ),
+                  ),
+                  onChanged: (value) {
+                    updateTask(index, value ?? false);
+                  },
                 ),
               );
             }),
+            if (completedCount == tasks.length && tasks.isNotEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 10),
+                child: Text(
+                  'Tebrikler! Bu dersin tüm görevlerini tamamladın.',
+                  style: TextStyle(
+                    color: Colors.greenAccent,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
-                onPressed: selectedAnswer == null || isChecked
-                    ? null
-                    : () {
-                  setState(() {
-                    isChecked = true;
-                  });
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
+              child: OutlinedButton.icon(
+                onPressed: resetTasks,
+                icon: const Icon(Icons.refresh),
+                label: const Text('Görevleri Sıfırla'),
+                style: OutlinedButton.styleFrom(
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.all(14),
                 ),
-                child: const Text('Cevabımı Kontrol Et'),
               ),
             ),
-            if (isChecked) ...[
-              const SizedBox(height: 12),
-              Text(
-                selectedAnswer == 1
-                    ? 'Doğru! Veritabanı bilgileri düzenli şekilde saklamamızı sağlar.'
-                    : 'Tekrar düşün! Öğrenci bilgilerini düzenli saklamak için veritabanı kullanılır.',
-                style: TextStyle(
-                  color: selectedAnswer == 1
-                      ? Colors.greenAccent
-                      : Colors.orangeAccent,
-                  fontSize: 14,
-                  height: 1.5,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextButton.icon(
-                onPressed: () {
-                  setState(() {
-                    selectedAnswer = null;
-                    isChecked = false;
-                  });
-                },
-                icon: const Icon(Icons.refresh),
-                label: const Text('Tekrar Dene'),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.white,
-                ),
-              ),
-            ],
           ],
         ),
       ),
@@ -2213,8 +2605,307 @@ class _SqlPracticeCardState extends State<SqlPracticeCard> {
   }
 }
 
+class SqlLessonActivityInfo {
+  static Map<String, String> getInfo(String title) {
+    final data = <String, Map<String, String>>{
+      'Veritabanı Nedir?': {
+        'purpose': 'Verileri düzenli biçimde saklamak, bulmak ve yönetmek.',
+        'command': 'Veritabanı',
+        'example': 'OkulDB veritabanında öğrenci bilgileri saklanabilir.',
+        'rule': 'Veritabanı, birbiriyle ilişkili verilerin düzenli tutulmasını sağlar.',
+        'mistake': 'Veritabanını yalnızca resim ve dosya saklama aracı olarak düşünmek.',
+      },
+      'Tablo, Satır ve Sütun Kavramları': {
+        'purpose': 'Verileri tablolar, satırlar ve sütunlar yardımıyla düzenlemek.',
+        'command': 'Tablo, satır ve sütun',
+        'example': 'Ogrenciler tablosunda Ad, Soyad ve Yas sütunları bulunabilir.',
+        'rule': 'Sütun alanı, satır ise bir kaydı temsil eder.',
+        'mistake': 'Satır ve sütun kavramlarını birbirine karıştırmak.',
+      },
+      'SQL Nedir?': {
+        'purpose': 'Veritabanlarında veri sorgulamak ve verileri yönetmek.',
+        'command': 'SQL',
+        'example': 'SELECT * FROM Ogrenciler;',
+        'rule': 'SQL, ilişkisel veritabanlarıyla çalışmak için kullanılan bir dildir.',
+        'mistake': 'SQL komutlarını programlama dilinden bağımsız olarak düşünmemek.',
+      },
+      'SQL Server Nedir?': {
+        'purpose': 'Veritabanlarını oluşturmak, saklamak ve yönetmek.',
+        'command': 'SQL Server',
+        'example': 'SQL Server üzerinde OkulDB veritabanı oluşturulabilir.',
+        'rule': 'SQL Server bir veritabanı yönetim sistemidir.',
+        'mistake': 'SQL Server ile SQL dilini aynı şey sanmak.',
+      },
+      'SQL Server Management Studio (SSMS)': {
+        'purpose': 'SQL Server veritabanlarını grafik arayüz üzerinden yönetmek.',
+        'command': 'SSMS',
+        'example': 'SSMS üzerinden yeni sorgu penceresi açıp SQL komutu çalıştırılabilir.',
+        'rule': 'SSMS, SQL Server ile çalışmayı kolaylaştıran yönetim aracıdır.',
+        'mistake': 'SSMS ile SQL Server ürününü aynı şey sanmak.',
+      },
+      'İlk Veritabanımızı Oluşturalım': {
+        'purpose': 'İlk veritabanını oluşturup SQL Server üzerinde kullanmak.',
+        'command': 'CREATE DATABASE',
+        'example': 'CREATE DATABASE OkulDB;',
+        'rule': 'Veritabanı oluştururken benzersiz ve anlaşılır bir ad seçilmelidir.',
+        'mistake': 'Oluşturulacak veritabanının adını yazmayı unutmak.',
+      },
+      'CREATE DATABASE Komutu': {
+        'purpose': 'Yeni bir veritabanı oluşturmak.',
+        'command': 'CREATE DATABASE',
+        'example': 'CREATE DATABASE KutuphaneDB;',
+        'rule': 'CREATE DATABASE komutundan sonra veritabanının adı yazılır.',
+        'mistake': 'Komut ile veritabanı adı arasındaki boşluğu veya adı unutmak.',
+      },
+      'CREATE TABLE Komutu': {
+        'purpose': 'Veritabanı içerisinde yeni bir tablo oluşturmak.',
+        'command': 'CREATE TABLE',
+        'example': 'CREATE TABLE Ogrenciler (Id INT, Ad VARCHAR(50));',
+        'rule': 'Tablo oluştururken sütun adları ve veri türleri belirtilir.',
+        'mistake': 'Sütunların veri türlerini belirtmemek.',
+      },
+      'Veri Türleri': {
+        'purpose': 'Tablolardaki verilerin hangi türde saklanacağını belirlemek.',
+        'command': 'INT, VARCHAR, DATE',
+        'example': 'Ad VARCHAR(50), Yas INT, DogumTarihi DATE',
+        'rule': 'INT tam sayılar, VARCHAR metinler, DATE tarihler için kullanılabilir.',
+        'mistake': 'Metin içeren bir alana uygun olmayan sayısal veri türü vermek.',
+      },
+      'INSERT INTO Komutu': {
+        'purpose': 'Tabloya yeni kayıt eklemek.',
+        'command': 'INSERT INTO',
+        'example': "INSERT INTO Ogrenciler (Ad) VALUES ('Ayşe');",
+        'rule': 'VALUES bölümüne eklenecek değerler yazılır.',
+        'mistake': 'Metin değerlerini tek tırnak içine almamak.',
+      },
+      'SELECT Komutu': {
+        'purpose': 'Tablodaki verileri görüntülemek ve sorgulamak.',
+        'command': 'SELECT',
+        'example': 'SELECT Ad FROM Ogrenciler;',
+        'rule': 'SELECT sonrasında görüntülenmek istenen sütunlar yazılır.',
+        'mistake': 'Görüntülenmek istenen sütun adını yanlış yazmak.',
+      },
+      'WHERE Komutu': {
+        'purpose': 'Belirli koşulları sağlayan kayıtları seçmek.',
+        'command': 'WHERE',
+        'example': 'SELECT * FROM Ogrenciler WHERE Yas > 18;',
+        'rule': 'WHERE, sorguya koşul eklemek için kullanılır.',
+        'mistake': 'Koşul yazarken karşılaştırma operatörünü yanlış kullanmak.',
+      },
+      'ORDER BY Komutu': {
+        'purpose': 'Sorgu sonuçlarını belirli bir sütuna göre sıralamak.',
+        'command': 'ORDER BY',
+        'example': 'SELECT * FROM Ogrenciler ORDER BY Ad ASC;',
+        'rule': 'ASC artan, DESC azalan sıralama yapar.',
+        'mistake': 'Artan ve azalan sıralama ifadelerini karıştırmak.',
+      },
+      'DISTINCT Komutu': {
+        'purpose': 'Sorgu sonuçlarındaki tekrar eden değerleri tekilleştirmek.',
+        'command': 'DISTINCT',
+        'example': 'SELECT DISTINCT Sehir FROM Ogrenciler;',
+        'rule': 'DISTINCT tekrar eden sonuçları kaldırır.',
+        'mistake': 'DISTINCT komutunun tablodaki kayıtları sildiğini düşünmek.',
+      },
+      'UPDATE Komutu': {
+        'purpose': 'Tabloda bulunan kayıtları güncellemek.',
+        'command': 'UPDATE',
+        'example': "UPDATE Ogrenciler SET Ad = 'Mehmet' WHERE Id = 1;",
+        'rule': 'UPDATE ile SET birlikte kullanılır; WHERE hangi kayıtların değişeceğini belirler.',
+        'mistake': 'WHERE kullanmadan tüm kayıtları değiştirebileceğini unutmak.',
+      },
+      'DELETE Komutu': {
+        'purpose': 'Tablodan belirli kayıtları silmek.',
+        'command': 'DELETE',
+        'example': 'DELETE FROM Ogrenciler WHERE Id = 1;',
+        'rule': 'WHERE koşulu silinecek kayıtları sınırlar.',
+        'mistake': 'WHERE kullanmadan tüm tablonun kayıtlarını silebileceğini unutmak.',
+      },
+      'LIKE Operatörü': {
+        'purpose': 'Metinlerde belirli bir desene uyan kayıtları bulmak.',
+        'command': 'LIKE',
+        'example': "SELECT * FROM Ogrenciler WHERE Ad LIKE 'A%';",
+        'rule': '% sıfır veya daha fazla karakteri temsil eder.',
+        'mistake': 'LIKE ile kullanılan joker karakterlerin anlamlarını karıştırmak.',
+      },
+      'IN ve BETWEEN Operatörleri': {
+        'purpose': 'Birden fazla değeri veya belirli bir aralığı kontrol etmek.',
+        'command': 'IN ve BETWEEN',
+        'example': 'SELECT * FROM Ogrenciler WHERE Yas BETWEEN 18 AND 25;',
+        'rule': 'IN listedeki değerleri, BETWEEN ise aralıktaki değerleri kontrol eder.',
+        'mistake': 'BETWEEN kullanırken başlangıç ve bitiş değerlerini karıştırmak.',
+      },
+      'COUNT, SUM ve AVG Fonksiyonları': {
+        'purpose': 'Kayıt sayısını bulmak, toplam ve ortalama hesaplamak.',
+        'command': 'COUNT, SUM ve AVG',
+        'example': 'SELECT AVG(Notu) FROM Ogrenciler;',
+        'rule': 'COUNT sayar, SUM toplar, AVG ortalama hesaplar.',
+        'mistake': 'COUNT, SUM ve AVG fonksiyonlarının görevlerini karıştırmak.',
+      },
+      'MIN ve MAX Fonksiyonları': {
+        'purpose': 'Bir sütundaki en küçük ve en büyük değeri bulmak.',
+        'command': 'MIN ve MAX',
+        'example': 'SELECT MAX(Notu) FROM Ogrenciler;',
+        'rule': 'MIN en küçük, MAX en büyük değeri döndürür.',
+        'mistake': 'MIN ve MAX fonksiyonlarını ters kullanmak.',
+      },
+      'GROUP BY Komutu': {
+        'purpose': 'Kayıtları ortak özelliklerine göre gruplandırmak.',
+        'command': 'GROUP BY',
+        'example': 'SELECT Sehir, COUNT(*) FROM Ogrenciler GROUP BY Sehir;',
+        'rule': 'GROUP BY aynı değerlere sahip kayıtları gruplar.',
+        'mistake': 'Gruplandırma yapılması gereken sütunu GROUP BY bölümüne eklememek.',
+      },
+      'HAVING Komutu': {
+        'purpose': 'Gruplandırılmış sonuçlara koşul uygulamak.',
+        'command': 'HAVING',
+        'example': 'SELECT Sehir, COUNT(*) FROM Ogrenciler GROUP BY Sehir HAVING COUNT(*) > 2;',
+        'rule': 'HAVING gruplara koşul uygular; WHERE satırları filtreler.',
+        'mistake': 'HAVING ile WHERE komutlarının görevlerini karıştırmak.',
+      },
+      'JOIN İşlemleri': {
+        'purpose': 'İlişkili tablolardaki verileri birleştirmek.',
+        'command': 'JOIN',
+        'example': 'SELECT * FROM Ogrenciler INNER JOIN Bolumler ON Ogrenciler.BolumId = Bolumler.Id;',
+        'rule': 'JOIN işlemlerinde tablolar arasındaki ilişki ON ile belirtilir.',
+        'mistake': 'İlişkili sütunları ON bölümünde belirtmemek.',
+      },
+      'Alt Sorgular (Subquery)': {
+        'purpose': 'Bir sorgunun sonucunu başka bir sorguda kullanmak.',
+        'command': 'Subquery',
+        'example': 'SELECT * FROM Ogrenciler WHERE Notu > (SELECT AVG(Notu) FROM Ogrenciler);',
+        'rule': 'Alt sorgu başka bir sorgunun içerisinde yer alır.',
+        'mistake': 'Alt sorgunun döndürdüğü değer türünü ana sorguyla uyumsuz kullanmak.',
+      },
+      'İleri Seviye JOIN İşlemleri': {
+        'purpose': 'Farklı JOIN türleriyle ilişkili tabloları farklı şekillerde birleştirmek.',
+        'command': 'INNER JOIN, LEFT JOIN, RIGHT JOIN',
+        'example': 'SELECT * FROM Ogrenciler LEFT JOIN Bolumler ON Ogrenciler.BolumId = Bolumler.Id;',
+        'rule': 'LEFT JOIN sol tablodaki tüm kayıtları korur.',
+        'mistake': 'INNER JOIN ve LEFT JOIN sonuçlarının her zaman aynı olduğunu düşünmek.',
+      },
+      'VIEW Kullanımı': {
+        'purpose': 'Sorguları sanal tablo görünümü olarak saklamak.',
+        'command': 'CREATE VIEW',
+        'example': 'CREATE VIEW OgrenciListesi AS SELECT Ad FROM Ogrenciler;',
+        'rule': 'VIEW, bir sorgu üzerinden sanal görünüm oluşturur.',
+        'mistake': 'VIEW oluşturmanın her durumda yeni ve bağımsız bir tablo oluşturduğunu düşünmek.',
+      },
+      'Stored Procedures': {
+        'purpose': 'SQL komutlarını saklayıp gerektiğinde tekrar çalıştırmak.',
+        'command': 'CREATE PROCEDURE',
+        'example': 'CREATE PROCEDURE OgrencileriGetir AS SELECT * FROM Ogrenciler;',
+        'rule': 'Stored Procedure EXEC komutuyla çalıştırılabilir.',
+        'mistake': 'Stored Procedure oluşturmak ile çalıştırmayı aynı işlem sanmak.',
+      },
+      'Transaction İşlemleri': {
+        'purpose': 'Birden fazla veritabanı işlemini tek bir işlem grubu olarak yönetmek.',
+        'command': 'BEGIN TRANSACTION, COMMIT, ROLLBACK',
+        'example': 'BEGIN TRANSACTION; UPDATE Ogrenciler SET Notu = 90 WHERE Id = 1; COMMIT;',
+        'rule': 'COMMIT değişiklikleri onaylar, ROLLBACK geri alır.',
+        'mistake': 'İşlem tamamlanmadan COMMIT ve ROLLBACK farkını göz ardı etmek.',
+      },
+      'Index Kavramı': {
+        'purpose': 'Veritabanında belirli kayıtlara erişimi hızlandırmaya yardımcı olmak.',
+        'command': 'CREATE INDEX',
+        'example': 'CREATE INDEX IX_OgrenciAd ON Ogrenciler(Ad);',
+        'rule': 'Index sorgu performansını artırabilir ancak ek depolama ve bakım maliyeti oluşturur.',
+        'mistake': 'Her sütuna gereksiz yere index eklemek.',
+      },
+      'Öğrenci Otomasyonu Projesi': {
+        'purpose': 'Öğrenci, bölüm ve not bilgilerini bir arada yöneten bir veritabanı tasarlamak.',
+        'command': 'CREATE TABLE, INSERT, SELECT, JOIN',
+        'example': 'Ogrenciler ve Bolumler tablolarını BolumId alanıyla ilişkilendirmek.',
+        'rule': 'Tablolar, birincil ve yabancı anahtarlarla ilişkilendirilebilir.',
+        'mistake': 'Tablolar arasındaki ilişkileri ve veri bütünlüğünü planlamadan projeye başlamak.',
+      },
+    };
+
+    return data[title] ?? {
+      'purpose': '$title konusunu öğrenmek ve SQL Server üzerinde kullanmak.',
+      'command': title,
+      'example': 'SELECT * FROM Ogrenciler;',
+      'rule': 'Komutun kullanım amacını ve doğru söz dizimini öğren.',
+      'mistake': 'Komutun kullanım amacını bilmeden uygulamak.',
+    };
+  }
+
+  static List<String> getTasks(String title) {
+    final info = getInfo(title);
+
+    return [
+      '${info['purpose']} cümlesini kendi kelimelerinle açıkla.',
+      '${info['command']} ifadesinin ne işe yaradığını araştır ve not al.',
+      'Şu örneği incele: ${info['example']}',
+      'Örneği kendi oluşturduğun bir tablo veya veritabanı adına göre uyarlamayı dene.',
+      'Şu önemli noktayı kontrol et: ${info['rule']}',
+    ];
+  }
+
+  static List<Map<String, dynamic>> getQuestions(String title) {
+    final info = getInfo(title);
+
+    return [
+      {
+        'question': '$title konusunun temel amacı nedir?',
+        'options': [
+          info['purpose']!,
+          'Bilgisayarın ekran parlaklığını değiştirmek.',
+          'İnternet bağlantısını yönetmek.',
+          'Dosyaların görünümünü değiştirmek.',
+        ],
+        'answer': 0,
+        'explanation': info['purpose']!,
+      },
+      {
+        'question': 'Bu konuda kullanılan temel ifade veya komut hangisidir?',
+        'options': [
+          'PRINT',
+          info['command']!,
+          'PAUSE',
+          'DRAW',
+        ],
+        'answer': 1,
+        'explanation': 'Bu dersin temel ifadesi: ${info['command']}',
+      },
+      {
+        'question': 'Aşağıdakilerden hangisi bu konuya ait doğru bir örnektir?',
+        'options': [
+          'Bilgisayarı yeniden başlatmak.',
+          'Ekran rengini değiştirmek.',
+          info['example']!,
+          'Klavye sesini açmak.',
+        ],
+        'answer': 2,
+        'explanation': info['example']!,
+      },
+      {
+        'question': 'Bu konuda bilinmesi gereken önemli kural hangisidir?',
+        'options': [
+          'Her SQL komutu mutlaka tablo silmelidir.',
+          'Veritabanında hiçbir kural bulunmaz.',
+          'Bütün sütunlar aynı veri türünde olmalıdır.',
+          info['rule']!,
+        ],
+        'answer': 3,
+        'explanation': info['rule']!,
+      },
+      {
+        'question': 'Bu konuyu öğrenirken hangi hatadan kaçınmalısın?',
+        'options': [
+          info['mistake']!,
+          'Komutların ne işe yaradığını öğrenmek.',
+          'Örnekleri dikkatlice incelemek.',
+          'Sorguları kontrollü şekilde denemek.',
+        ],
+        'answer': 0,
+        'explanation': 'Dikkat etmen gereken hata: ${info['mistake']}',
+      },
+    ];
+  }
+}
 
 // ETKİNLİK SEÇİM ALANI
+
 
 class SqlActivityMenu extends StatelessWidget {
   final String lessonTitle;
@@ -2304,14 +2995,14 @@ class SqlActivityMenu extends StatelessWidget {
             _activityCard(
               context,
               'Mini Görevler',
-              'Küçük sorularla öğrendiklerini pekiştir.',
+              '5 görevle öğrendiklerini pekiştir.',
               Icons.extension_rounded,
               const Color(0xFFB5A8FF),
                   () {
                 _openActivity(
                   context,
                   'Mini Görevler',
-                  const SqlPracticeCard(),
+                  SqlPracticeCard(lessonTitle: lessonTitle),
                 );
               },
             ),
@@ -2335,14 +3026,14 @@ class SqlActivityMenu extends StatelessWidget {
         _activityCard(
           context,
           'Mini Sınav',
-          '5 soruluk test ile bilgini ölç ve sonucunu gör.',
+          '5 soruluk test ile bilgini ölç.',
           Icons.emoji_events_rounded,
           const Color(0xFFFFC857),
               () {
             _openActivity(
               context,
               'Mini Sınav',
-              const SqlQuizCard(),
+              SqlQuizCard(lessonTitle: lessonTitle),
             );
           },
         ),
@@ -2400,6 +3091,10 @@ class _SqlCodePracticeCardState
     extends State<SqlCodePracticeCard> {
   final TextEditingController _controller =
   TextEditingController();
+
+  bool _showExample = false;
+  bool? _isCorrect;
+
   @override
   void initState() {
     super.initState();
@@ -2412,8 +3107,274 @@ class _SqlCodePracticeCardState
       }
     });
   }
-  bool _showExample = false;
-  bool? _isCorrect;
+
+  Map<String, String> get practiceInfo {
+    final title = widget.lessonTitle.toLowerCase();
+
+    if (title.contains('veritabanı nedir')) {
+      return {
+        'title': 'İlk Veritabanını Oluştur!',
+        'task': 'OkulDB adında bir veritabanı oluştur.',
+        'code': 'CREATE DATABASE OkulDB;',
+        'explanation': 'CREATE DATABASE yeni bir veritabanı oluşturur.',
+      };
+    } else if (title.contains('tablo') ||
+        title.contains('satır') ||
+        title.contains('sütun')) {
+      return {
+        'title': 'Öğrenci Tablosunu Oluştur!',
+        'task': 'Ogrenciler tablosunda OgrenciID, Ad ve Yas sütunlarını oluştur.',
+        'code': 'CREATE TABLE Ogrenciler (\n'
+            'OgrenciID INT,\n'
+            'Ad NVARCHAR(50),\n'
+            'Yas INT\n'
+            ');',
+        'explanation': 'CREATE TABLE tablo oluşturur. INT sayılar, NVARCHAR metinler için kullanılır.',
+      };
+    } else if (title.contains('sql nedir')) {
+      return {
+        'title': 'İlk SQL Sorgunu Yaz!',
+        'task': 'Ogrenciler tablosundaki bütün kayıtları listele.',
+        'code': 'SELECT * FROM Ogrenciler;',
+        'explanation': 'SQL, veritabanlarıyla iletişim kurmak için kullanılan sorgulama dilidir.',
+      };
+    } else if (title.contains('sql server nedir')) {
+      return {
+        'title': 'SQL Server Sorgusu Yaz!',
+        'task': 'Ogrenciler tablosundaki bütün bilgileri getir.',
+        'code': 'SELECT * FROM Ogrenciler;',
+        'explanation': 'SQL Server, Microsoft tarafından geliştirilen ilişkisel veritabanı yönetim sistemidir.',
+      };
+    } else if (title.contains('ssms')) {
+      return {
+        'title': 'SSMS ile Sorgu Yaz!',
+        'task': 'Ogrenciler tablosundan yalnızca Ad sütununu listele.',
+        'code': 'SELECT Ad FROM Ogrenciler;',
+        'explanation': 'SSMS, SQL Server veritabanlarını yönetmek ve sorgu çalıştırmak için kullanılan arayüzdür.',
+      };
+    } else if (title.contains('ilk veritabanımız')) {
+      return {
+        'title': 'İlk Veritabanını Oluştur!',
+        'task': 'KutuphaneDB adında bir veritabanı oluştur.',
+        'code': 'CREATE DATABASE KutuphaneDB;',
+        'explanation': 'CREATE DATABASE komutu yeni bir veritabanı oluşturur.',
+      };
+    } else if (title.contains('create database')) {
+      return {
+        'title': 'CREATE DATABASE Kullan!',
+        'task': 'OkulDB adında bir veritabanı oluştur.',
+        'code': 'CREATE DATABASE OkulDB;',
+        'explanation': 'CREATE DATABASE komutundan sonra veritabanının adı yazılır.',
+      };
+    } else if (title.contains('create table')) {
+      return {
+        'title': 'Yeni Tablo Oluştur!',
+        'task': 'Dersler adında, DersID ve DersAdi sütunları bulunan bir tablo oluştur.',
+        'code': 'CREATE TABLE Dersler (\n'
+            'DersID INT,\n'
+            'DersAdi NVARCHAR(50)\n'
+            ');',
+        'explanation': 'CREATE TABLE yeni bir tablo oluşturur. Sütunlar parantez içinde tanımlanır.',
+      };
+    } else if (title.contains('veri türleri')) {
+      return {
+        'title': 'Veri Türlerini Kullan!',
+        'task': 'Ogrenciler tablosunda ID için INT, Ad için NVARCHAR(50) kullan.',
+        'code': 'CREATE TABLE Ogrenciler (\n'
+            'ID INT,\n'
+            'Ad NVARCHAR(50)\n'
+            ');',
+        'explanation': 'INT tam sayı, NVARCHAR(50) metin verilerini saklar.',
+      };
+    } else if (title.contains('insert')) {
+      return {
+        'title': 'Tabloya Öğrenci Ekle!',
+        'task': 'Ogrenciler tablosuna Ali Yılmaz kaydını ekle.',
+        'code': "INSERT INTO Ogrenciler (Ad, Soyad)\n"
+            "VALUES (N'Ali', N'Yılmaz');",
+        'explanation': 'INSERT INTO tabloya yeni kayıt ekler. VALUES eklenecek değerleri belirtir.',
+      };
+    } else if (title.contains('select')) {
+      return {
+        'title': 'Verileri Listele!',
+        'task': 'Ogrenciler tablosundan yalnızca Ad ve Soyad sütunlarını getir.',
+        'code': 'SELECT Ad, Soyad FROM Ogrenciler;',
+        'explanation': 'SELECT hangi sütunların getirileceğini, FROM ise tablonun adını belirtir.',
+      };
+    } else if (title.contains('where')) {
+      return {
+        'title': 'Koşula Göre Veri Bul!',
+        'task': 'Yaşı 18 olan öğrencileri listele.',
+        'code': 'SELECT * FROM Ogrenciler\nWHERE Yas = 18;',
+        'explanation': 'WHERE belirli koşulları sağlayan kayıtları filtreler.',
+      };
+    } else if (title.contains('order by')) {
+      return {
+        'title': 'Verileri Sırala!',
+        'task': 'Öğrencileri Ad sütununa göre A’dan Z’ye sırala.',
+        'code': 'SELECT * FROM Ogrenciler\nORDER BY Ad ASC;',
+        'explanation': 'ORDER BY sıralama yapar. ASC artan, DESC azalan sıralamadır.',
+      };
+    } else if (title.contains('distinct')) {
+      return {
+        'title': 'Tekrarsız Şehirleri Listele!',
+        'task': 'Öğrencilerin farklı şehirlerini listele.',
+        'code': 'SELECT DISTINCT Sehir\nFROM Ogrenciler;',
+        'explanation': 'DISTINCT tekrar eden değerleri tekilleştirir.',
+      };
+    } else if (title.contains('update')) {
+      return {
+        'title': 'Öğrenci Bilgisini Güncelle!',
+        'task': 'ID değeri 1 olan öğrencinin şehrini Ankara yap.',
+        'code': "UPDATE Ogrenciler\n"
+            "SET Sehir = N'Ankara'\n"
+            "WHERE ID = 1;",
+        'explanation': 'UPDATE kayıtları günceller. WHERE hangi kaydın değişeceğini belirler.',
+      };
+    } else if (title.contains('delete')) {
+      return {
+        'title': 'Kayıt Sil!',
+        'task': 'ID değeri 5 olan öğrenciyi sil.',
+        'code': 'DELETE FROM Ogrenciler\nWHERE ID = 5;',
+        'explanation': 'DELETE kayıt siler. WHERE kullanılmazsa tablodaki bütün kayıtlar silinebilir.',
+      };
+    } else if (title.contains('like')) {
+      return {
+        'title': 'LIKE ile Arama Yap!',
+        'task': 'Adı A harfiyle başlayan öğrencileri listele.',
+        'code': "SELECT * FROM Ogrenciler\n"
+            "WHERE Ad LIKE N'A%';",
+        'explanation': 'LIKE metinlerde desen arar. % sıfır veya daha fazla karakteri temsil eder.',
+      };
+    } else if (title.contains('between')) {
+      return {
+        'title': 'Aralık Belirle!',
+        'task': 'Yaşı 18 ile 25 arasında olan öğrencileri listele.',
+        'code': 'SELECT * FROM Ogrenciler\n'
+            'WHERE Yas BETWEEN 18 AND 25;',
+        'explanation': 'BETWEEN belirtilen iki değer arasındaki kayıtları getirir. Sınır değerleri de dahildir.',
+      };
+    } else if (title.contains(' in')) {
+      return {
+        'title': 'IN ile Birden Fazla Değer!',
+        'task': 'Ankara, İstanbul veya İzmir şehirlerinde yaşayan öğrencileri getir.',
+        'code': "SELECT * FROM Ogrenciler\n"
+            "WHERE Sehir IN (N'Ankara', N'İstanbul', N'İzmir');",
+        'explanation': 'IN bir sütunun birden fazla olası değerden biri olup olmadığını kontrol eder.',
+      };
+    } else if (title.contains('count') ||
+        title.contains('sum') ||
+        title.contains('avg')) {
+      return {
+        'title': 'COUNT, SUM ve AVG Kullan!',
+        'task': 'Ogrenciler tablosundaki öğrenci sayısını hesapla.',
+        'code': 'SELECT COUNT(*) FROM Ogrenciler;',
+        'explanation': 'COUNT kayıt sayısını hesaplar. SUM toplamı, AVG ortalamayı bulur.',
+      };
+    } else if (title.contains('min') ||
+        title.contains('max')) {
+      return {
+        'title': 'En Küçük ve En Büyük Değer!',
+        'task': 'Öğrencilerin en yüksek yaşını bul.',
+        'code': 'SELECT MAX(Yas) FROM Ogrenciler;',
+        'explanation': 'MAX en büyük, MIN en küçük değeri getirir.',
+      };
+    } else if (title.contains('group by')) {
+      return {
+        'title': 'Verileri Grupla!',
+        'task': 'Öğrencileri şehirlerine göre grupla ve her şehirde kaç öğrenci olduğunu bul.',
+        'code': 'SELECT Sehir, COUNT(*)\n'
+            'FROM Ogrenciler\n'
+            'GROUP BY Sehir;',
+        'explanation': 'GROUP BY aynı değere sahip kayıtları gruplar. COUNT grup başına kayıt sayısını bulur.',
+      };
+    } else if (title.contains('having')) {
+      return {
+        'title': 'Gruplara Koşul Uygula!',
+        'task': 'En az 2 öğrencisi olan şehirleri listele.',
+        'code': 'SELECT Sehir, COUNT(*)\n'
+            'FROM Ogrenciler\n'
+            'GROUP BY Sehir\n'
+            'HAVING COUNT(*) >= 2;',
+        'explanation': 'HAVING gruplara koşul uygular. WHERE ise gruplama öncesi kayıtları filtreler.',
+      };
+    } else if (title.contains('join')) {
+      return {
+        'title': 'İki Tabloyu Birleştir!',
+        'task': 'Ogrenciler ve Bolumler tablolarını BolumID sütununa göre birleştir.',
+        'code': 'SELECT *\n'
+            'FROM Ogrenciler\n'
+            'INNER JOIN Bolumler\n'
+            'ON Ogrenciler.BolumID = Bolumler.BolumID;',
+        'explanation': 'INNER JOIN iki tabloda eşleşen kayıtları birleştirir. ON eşleşme koşulunu belirtir.',
+      };
+    } else if (title.contains('subquery')) {
+      return {
+        'title': 'Alt Sorgu Yaz!',
+        'task': 'Ortalama yaştan büyük yaştaki öğrencileri listele.',
+        'code': 'SELECT * FROM Ogrenciler\n'
+            'WHERE Yas > (SELECT AVG(Yas) FROM Ogrenciler);',
+        'explanation': 'Alt sorgu başka bir SQL sorgusunun içinde çalışır.',
+      };
+    } else if (title.contains('view')) {
+      return {
+        'title': 'VIEW Oluştur!',
+        'task': 'OgrenciListesi adında bir görünüm oluştur ve öğrencilerin adlarını listele.',
+        'code': 'CREATE VIEW OgrenciListesi AS\n'
+            'SELECT Ad FROM Ogrenciler;',
+        'explanation': 'VIEW kayıtlı bir sorgu gibi davranan sanal tablodur.',
+      };
+    } else if (title.contains('stored procedure') ||
+        title.contains('stored procedures')) {
+      return {
+        'title': 'Stored Procedure Oluştur!',
+        'task': 'OgrencileriGetir adında öğrencileri listeleyen bir prosedür oluştur.',
+        'code': 'CREATE PROCEDURE OgrencileriGetir\n'
+            'AS\n'
+            'BEGIN\n'
+            'SELECT * FROM Ogrenciler;\n'
+            'END;',
+        'explanation': 'Stored Procedure tekrar kullanılabilen SQL komutlarını saklar.',
+      };
+    } else if (title.contains('transaction')) {
+      return {
+        'title': 'Transaction Kullan!',
+        'task': 'Bir transaction başlat, ardından işlemi tamamla.',
+        'code': 'BEGIN TRANSACTION;\n'
+            'COMMIT TRANSACTION;',
+        'explanation': 'BEGIN TRANSACTION işlem başlatır. COMMIT yapılan değişiklikleri onaylar.',
+      };
+    } else if (title.contains('index')) {
+      return {
+        'title': 'Index Oluştur!',
+        'task': 'Ogrenciler tablosunun Ad sütununda indeks oluştur.',
+        'code': 'CREATE INDEX IX_Ogrenciler_Ad\n'
+            'ON Ogrenciler (Ad);',
+        'explanation': 'INDEX belirli sütunlarda arama işlemlerini hızlandırmaya yardımcı olur.',
+      };
+    } else if (title.contains('proje') ||
+        title.contains('otomasyon')) {
+      return {
+        'title': 'Öğrenci Otomasyonu Sorgusu!',
+        'task': 'Notu 50 ve üzeri olan öğrencileri listele.',
+        'code': 'SELECT * FROM Ogrenciler\n'
+            'WHERE Not >= 50;',
+        'explanation': 'Bu sorgu öğrenci otomasyonunda başarılı öğrencileri listelemek için kullanılabilir.',
+      };
+    }
+
+    return {
+      'title': 'SQL Komutunu Yaz!',
+      'task': 'Ogrenciler tablosundaki bütün kayıtları listele.',
+      'code': 'SELECT * FROM Ogrenciler;',
+      'explanation': 'SELECT verileri listelemek için kullanılır. Yıldız işareti bütün sütunları seçer.',
+    };
+  }
+
+  String get practiceTitle => practiceInfo['title']!;
+  String get practiceTask => practiceInfo['task']!;
+  String get exampleCode => practiceInfo['code']!;
+  String get explanation => practiceInfo['explanation']!;
 
   void _checkAnswer() {
     final userAnswer = _controller.text
@@ -2429,138 +3390,10 @@ class _SqlCodePracticeCardState
         .toLowerCase();
 
     setState(() {
-      _isCorrect = userAnswer == correctAnswer;
+      _isCorrect =
+          userAnswer.isNotEmpty &&
+              userAnswer == correctAnswer;
     });
-  }
-
-  String get practiceTitle {
-
-    final title = widget.lessonTitle.toLowerCase();
-
-    if (title.contains('veritabanı nedir')) {
-      return 'İlk Veritabanını Oluştur!';
-    } else if (title.contains('tablo') ||
-        title.contains('satır') ||
-        title.contains('sütun')) {
-      return 'Öğrenci Tablosunu Oluştur!';
-    } else if (title.contains('create database') ||
-        title.contains('ilk veritabanımız')) {
-      return 'CREATE DATABASE Komutunu Kullan!';
-    } else if (title.contains('veri türleri')) {
-      return 'Veri Türlerini Kullan!';
-    } else if (title.contains('insert')) {
-      return 'Tabloya Öğrenci Ekle!';
-    } else if (title.contains('where')) {
-      return 'Koşula Göre Veri Bul!';
-    } else if (title.contains('order by')) {
-      return 'Verileri Sırala!';
-    } else if (title.contains('distinct')) {
-      return 'Tekrarsız Şehirleri Listele!';
-    } else if (title.contains('select')) {
-      return 'Tablodaki Verileri Listele!';
-    }
-
-    return 'SQL Komutunu Yaz!';
-  }
-
-  String get practiceTask {
-    final title = widget.lessonTitle.toLowerCase();
-
-    if (title.contains('veritabanı nedir')) {
-      return 'OkulDB adında yeni bir veritabanı oluşturmak için hangi komutu yazmalısın?';
-    } else if (title.contains('tablo') ||
-        title.contains('satır') ||
-        title.contains('sütun')) {
-      return 'Ogrenciler adında; OgrenciID, Ad ve Yas sütunlarından oluşan bir tablo oluştur.';
-    } else if (title.contains('create database') ||
-        title.contains('ilk veritabanımız')) {
-      return 'KutuphaneDB adında bir veritabanı oluştur.';
-    } else if (title.contains('veri türleri')) {
-      return 'Ogrenciler tablosunda ID için INT, Ad için NVARCHAR(50) veri türlerini kullan.';
-    } else if (title.contains('insert')) {
-      return 'Ogrenciler tablosuna Ad ve Soyad bilgileriyle Ali Yılmaz kaydını ekle.';
-    } else if (title.contains('where')) {
-      return 'Ogrenciler tablosundan yalnızca Ordu şehrinde yaşayan öğrencileri listele.';
-    } else if (title.contains('order by')) {
-      return 'Ogrenciler tablosundaki öğrencileri Ad sütununa göre A’dan Z’ye sırala.';
-    } else if (title.contains('distinct')) {
-      return 'Ogrenciler tablosundaki farklı şehir isimlerini listele.';
-    }
-
-    return 'Ogrenciler tablosundaki bütün bilgileri listelemek için SQL komutunu yaz.';
-  }
-
-  String get exampleCode {
-    final title = widget.lessonTitle.toLowerCase();
-
-    if (title.contains('veritabanı nedir')) {
-      return 'CREATE DATABASE OkulDB;';
-    } else if (title.contains('tablo') ||
-        title.contains('satır') ||
-        title.contains('sütun')) {
-      return 'CREATE TABLE Ogrenciler (\n'
-          '  OgrenciID INT,\n'
-          '  Ad NVARCHAR(50),\n'
-          '  Yas INT\n'
-          ');';
-    } else if (title.contains('create database') ||
-        title.contains('ilk veritabanımız')) {
-      return 'CREATE DATABASE KutuphaneDB;';
-    } else if (title.contains('veri türleri')) {
-      return 'CREATE TABLE Ogrenciler (\n'
-          '  ID INT,\n'
-          '  Ad NVARCHAR(50)\n'
-          ');';
-    } else if (title.contains('insert')) {
-      return "INSERT INTO Ogrenciler (Ad, Soyad)\n"
-          "VALUES (N'Ali', N'Yılmaz');";
-    } else if (title.contains('where')) {
-      return "SELECT * FROM Ogrenciler\n"
-          "WHERE Sehir = N'Ordu';";
-    } else if (title.contains('order by')) {
-      return 'SELECT * FROM Ogrenciler\n'
-          'ORDER BY Ad ASC;';
-    } else if (title.contains('distinct')) {
-      return 'SELECT DISTINCT Sehir\n'
-          'FROM Ogrenciler;';
-    }
-
-    return 'SELECT * FROM Ogrenciler;';
-  }
-
-  String get explanation {
-    final title = widget.lessonTitle.toLowerCase();
-
-    if (title.contains('veritabanı nedir')) {
-      return 'CREATE DATABASE komutu yeni bir veritabanı oluşturur. '
-          'OkulDB ise oluşturduğumuz veritabanının adıdır.';
-    } else if (title.contains('tablo') ||
-        title.contains('satır') ||
-        title.contains('sütun')) {
-      return 'CREATE TABLE yeni bir tablo oluşturur. '
-          'INT tam sayı, NVARCHAR ise metin bilgileri için kullanılır.';
-    } else if (title.contains('create database') ||
-        title.contains('ilk veritabanımız')) {
-      return 'CREATE DATABASE komutu, SQL Server üzerinde '
-          'yeni bir veritabanı oluşturmak için kullanılır.';
-    } else if (title.contains('veri türleri')) {
-      return 'INT tam sayıları, NVARCHAR(50) ise en fazla '
-          '50 karakterlik metinleri tutmak için kullanılır.';
-    } else if (title.contains('insert')) {
-      return 'INSERT INTO tabloya yeni kayıt ekler. '
-          'VALUES ise eklenecek değerleri belirtir.';
-    } else if (title.contains('where')) {
-      return 'WHERE belirli bir koşulu sağlayan kayıtları '
-          'filtrelemek için kullanılır.';
-    } else if (title.contains('order by')) {
-      return 'ORDER BY verileri sıralar. ASC küçükten büyüğe '
-          'veya A’dan Z’ye sıralama yapar.';
-    } else if (title.contains('distinct')) {
-      return 'DISTINCT tekrar eden değerleri tekilleştirir.';
-    }
-
-    return 'SELECT verileri listelemek için, * ise bütün '
-        'sütunları seçmek için kullanılır.';
   }
 
   @override
@@ -2639,7 +3472,6 @@ class _SqlCodePracticeCardState
                 ),
               ),
             ),
-
             if (_isCorrect != null) ...[
               const SizedBox(height: 12),
               Text(
@@ -2660,11 +3492,15 @@ class _SqlCodePracticeCardState
               child: ElevatedButton.icon(
                 onPressed: () {
                   setState(() {
-                    _showExample = true;
+                    _showExample = !_showExample;
                   });
                 },
                 icon: const Icon(Icons.lightbulb_outline),
-                label: const Text('Örnek Cevabı Göster'),
+                label: Text(
+                  _showExample
+                      ? 'Örnek Cevabı Gizle'
+                      : 'Örnek Cevabı Göster',
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primaryColor,
                   foregroundColor: Colors.white,
@@ -2718,3 +3554,4 @@ class _SqlCodePracticeCardState
     );
   }
 }
+
