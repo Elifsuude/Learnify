@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'dart:async';
 
 const Color primaryColor = Color(0xFF8D7CF6);
 const Color darkColor = Color(0xFF10172D);
@@ -679,7 +680,7 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   final bool isDark;
   final VoidCallback onToggleTheme;
 
@@ -689,52 +690,170 @@ class HomeScreen extends StatelessWidget {
     required this.onToggleTheme,
   });
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController searchController = TextEditingController();
+
+
   final List<Map<String, dynamic>> categories = const [
     {
       'name': 'Programlama Dilleri',
-      'description': 'Python, Java, C ve daha fazlası',
+      'description': 'Python, Java ve C ile kodlamayı öğren.',
       'icon': Icons.code_rounded,
       'color': Color(0xFF8D7CF6),
     },
     {
       'name': 'Web Geliştirme',
-      'description': 'HTML, CSS, React ve JavaScript',
+      'description': 'HTML, CSS ve JavaScript ile web siteleri tasarla.',
       'icon': Icons.web_rounded,
       'color': Color(0xFF36B8A0),
     },
     {
       'name': 'Mobil Geliştirme',
-      'description': 'Flutter, Dart, Kotlin ve Swift',
+      'description': 'Flutter ve Dart ile mobil uygulamalar geliştir.',
       'icon': Icons.phone_android_rounded,
       'color': Color(0xFF5B9BEB),
     },
     {
       'name': 'Veritabanı',
-      'description': 'SQL, MySQL ve PostgreSQL',
+      'description': 'SQL ve veritabanı yönetimini keşfet.',
       'icon': Icons.storage_rounded,
       'color': Color(0xFFE5A34B),
     },
     {
       'name': 'Veri Bilimi ve Yapay Zekâ',
-      'description': 'Veri analizi ve makine öğrenmesi',
+      'description': 'Verileri analiz et, yapay zekâyı keşfet.',
       'icon': Icons.psychology_rounded,
       'color': Color(0xFFE17CA8),
     },
     {
       'name': 'Algoritmalar',
-      'description': 'Algoritma ve veri yapıları',
+      'description': 'Problem çözme ve veri yapıları becerilerini geliştir.',
       'icon': Icons.account_tree_rounded,
       'color': Color(0xFF49A9B8),
     },
   ];
 
+
+  final Map<String, List<String>> courses = const {
+    'Programlama Dilleri': [
+      'Python', 'Java', 'C', 'C++', 'C#', 'JavaScript',
+    ],
+    'Web Geliştirme': [
+      'HTML', 'CSS', 'JavaScript', 'React', 'PHP', 'TypeScript',
+    ],
+    'Mobil Geliştirme': [
+      'Flutter', 'Dart', 'Kotlin', 'Swift',
+    ],
+    'Veritabanı': [
+      'SQL', 'MySQL', 'SQL Server', 'PostgreSQL',
+    ],
+    'Veri Bilimi ve Yapay Zekâ': [
+      'Python ile Veri Analizi',
+      'Makine Öğrenmesi',
+      'Yapay Zekâ Temelleri',
+    ],
+    'Algoritmalar': [
+      'Algoritma Temelleri',
+      'Veri Yapıları',
+      'Akış Şemaları',
+    ],
+  };
+
+  List<Map<String, dynamic>> get filteredCategories {
+    final query = searchController.text.trim().toLowerCase();
+
+    if (query.isEmpty) {
+      return categories;
+    }
+
+    return categories.where((category) {
+      final name = (category['name'] as String).toLowerCase();
+      final description =
+      (category['description'] as String).toLowerCase();
+
+      final categoryCourses =
+          courses[category['name']] ?? [];
+
+      return name.contains(query) ||
+          description.contains(query) ||
+          categoryCourses.any(
+                (course) => course.toLowerCase().contains(query),
+          );
+    }).toList();
+  }
+
+  List<Map<String, String>> get filteredCourses {
+    final query = searchController.text.trim().toLowerCase();
+
+    final results = <Map<String, String>>[];
+
+    if (query.isEmpty) {
+      return results;
+    }
+
+    courses.forEach((category, courseList) {
+      for (final course in courseList) {
+        if (course.toLowerCase().contains(query)) {
+          results.add({
+            'course': course,
+            'category': category,
+          });
+        }
+      }
+    });
+
+    return results;
+  }
+
+  void openCourse(String courseName) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LevelSelectionScreen(
+          courseName: courseName,
+        ),
+      ),
+    );
+  }
+
+  void openCategory(Map<String, dynamic> category) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CategoryCoursesScreen(
+          categoryName: category['name'] as String,
+          courseList: courses[category['name']] ?? [],
+          isDark: widget.isDark,
+          onToggleTheme: widget.onToggleTheme,
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isDark = widget.isDark;
+
     final textColor =
     isDark ? Colors.white : const Color(0xFF20243A);
 
-    final subtitleColor =
-    isDark ? const Color(0xFFD5D2FF) : const Color(0xFF626A83);
+    final subtitleColor = isDark
+        ? const Color(0xFFD5D2FF)
+        : const Color(0xFF626A83);
+
+    final visibleCategories = filteredCategories;
+    final visibleCourses = filteredCourses;
+    final isSearching = searchController.text.trim().isNotEmpty;
 
     return Scaffold(
       body: AppBackground(
@@ -750,7 +869,7 @@ class HomeScreen extends StatelessWidget {
                     const LearnifyLogo(),
                     ThemeToggleButton(
                       isDark: isDark,
-                      onToggleTheme: onToggleTheme,
+                      onToggleTheme: widget.onToggleTheme,
                     ),
                   ],
                 ),
@@ -779,6 +898,10 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 25),
 
                 TextField(
+                  controller: searchController,
+                  onChanged: (_) {
+                    setState(() {});
+                  },
                   style: TextStyle(color: textColor),
                   decoration: InputDecoration(
                     hintText: 'Kurs veya konu ara...',
@@ -787,6 +910,18 @@ class HomeScreen extends StatelessWidget {
                       Icons.search,
                       color: primaryColor,
                     ),
+                    suffixIcon: searchController.text.isNotEmpty
+                        ? IconButton(
+                      icon: Icon(
+                        Icons.close,
+                        color: subtitleColor,
+                      ),
+                      onPressed: () {
+                        searchController.clear();
+                        setState(() {});
+                      },
+                    )
+                        : null,
                     filled: true,
                     fillColor: isDark
                         ? Colors.white.withValues(alpha: 0.08)
@@ -800,71 +935,7 @@ class HomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 25),
 
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [
-                        Color(0xFF8D7CF6),
-                        Color(0xFF6256C9),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'GÜNLÜK HEDEFİN',
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'Her gün biraz daha ilerle!',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 19,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'Öğrenmek için bugün de harika bir gün.',
-                        style: TextStyle(
-                          color: Colors.white70,
-                          fontSize: 13,
-                        ),
-                      ),
-                      const SizedBox(height: 15),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: const LinearProgressIndicator(
-                          value: 0.0,
-                          minHeight: 8,
-                          backgroundColor: Colors.white30,
-                          valueColor:
-                          AlwaysStoppedAnimation<Color>(
-                            Colors.white,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        '0 / 30 dakika',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                DailyGoalCard(isDark: isDark),
 
                 const SizedBox(height: 30),
 
@@ -889,145 +960,149 @@ class HomeScreen extends StatelessWidget {
 
                 const SizedBox(height: 17),
 
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: categories.length,
-                  gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 13,
-                    mainAxisSpacing: 13,
-                    childAspectRatio: 0.95,
+
+                if (isSearching)
+                  if (visibleCourses.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 35),
+                      child: Center(
+                        child: Text(
+                          'Aradığın kurs bulunamadı.',
+                          style: TextStyle(
+                            color: textColor,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Column(
+                      children: visibleCourses.map((course) {
+                        return Card(
+                          color: isDark
+                              ? Colors.white.withValues(alpha: 0.07)
+                              : Colors.white.withValues(alpha: 0.9),
+                          child: ListTile(
+                            leading: const Icon(
+                              Icons.menu_book_rounded,
+                              color: primaryColor,
+                            ),
+                            title: Text(
+                              course['course']!,
+                              style: TextStyle(
+                                color: textColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            subtitle: Text(
+                              course['category']!,
+                              style: TextStyle(color: subtitleColor),
+                            ),
+                            trailing: Icon(
+                              Icons.arrow_forward_ios,
+                              size: 16,
+                              color: subtitleColor,
+                            ),
+                            onTap: () => openCourse(course['course']!),
+                          ),
+                        );
+                      }).toList(),
+                    )
+                else if (visibleCategories.isEmpty)
+                  const Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(25),
+                      child: Text('Kategori bulunamadı.'),
+                    ),
+                  )
+                else
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: visibleCategories.length,
+                    gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 13,
+                      mainAxisSpacing: 13,
+                      childAspectRatio: 0.90,
+                    ),
+                    itemBuilder: (context, index) {
+                      final category = visibleCategories[index];
+                      final categoryColor = category['color'] as Color;
+
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(20),
+                        onTap: () => openCategory(category),
+                        child: Container(
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: isDark
+                                ? Colors.white.withValues(alpha: 0.07)
+                                : Colors.white.withValues(alpha: 0.9),
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(
+                              color: isDark
+                                  ? Colors.white12
+                                  : const Color(0xFFE8E5F5),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: categoryColor.withValues(alpha: 0.15),
+                                  borderRadius: BorderRadius.circular(13),
+                                ),
+                                child: Icon(
+                                  category['icon'] as IconData,
+                                  color: categoryColor,
+                                  size: 25,
+                                ),
+                              ),
+                              const Spacer(),
+                              Text(
+                                category['name'] as String,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: textColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                category['description'] as String,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: subtitleColor,
+                                  fontSize: 11,
+                                  height: 1.3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
                   ),
 
-itemBuilder: (context, index) {
-final category = categories[index];
-final categoryColor = category['color'] as Color;
 
-return InkWell(
-borderRadius: BorderRadius.circular(20),
-onTap: () {
-final Map<String, List<String>> courses = {
-'Programlama Dilleri': [
-'Python',
-'Java',
-'C',
-'C++',
-'C#',
-'JavaScript',
-],
-'Web Geliştirme': [
-'HTML',
-'CSS',
-'JavaScript',
-'React',
-'PHP',
-'TypeScript',
-],
-'Mobil Geliştirme': [
-'Flutter',
-'Dart',
-'Kotlin',
-'Swift',
-],
-'Veritabanı': [
-'SQL',
-'MySQL',
-'SQL Server',
-'PostgreSQL',
-],
-'Veri Bilimi ve Yapay Zekâ': [
-'Python ile Veri Analizi',
-'Makine Öğrenmesi',
-'Yapay Zekâ Temelleri',
-],
-'Algoritmalar': [
-'Algoritma Temelleri',
-'Veri Yapıları',
-'Akış Şemaları',
-],
-};
-
-Navigator.push(
-context,
-MaterialPageRoute(
-builder: (_) => CategoryCoursesScreen(
-categoryName: category['name'] as String,
-courseList:
-courses[category['name']] ?? [],
-isDark: isDark,
-onToggleTheme: onToggleTheme,
-),
-),
-);
-},
-child: Container(
-padding: const EdgeInsets.all(15),
-decoration: BoxDecoration(
-color: isDark
-? Colors.white.withValues(alpha: 0.07)
-: Colors.white.withValues(alpha: 0.9),
-borderRadius: BorderRadius.circular(20),
-border: Border.all(
-color: isDark
-? Colors.white12
-: const Color(0xFFE8E5F5),
-),
-),
-child: Column(
-crossAxisAlignment: CrossAxisAlignment.start,
-children: [
-Container(
-padding: const EdgeInsets.all(10),
-decoration: BoxDecoration(
-color: categoryColor.withValues(alpha: 0.15),
-borderRadius: BorderRadius.circular(13),
-),
-child: Icon(
-category['icon'] as IconData,
-color: categoryColor,
-size: 25,
-),
-),
-const Spacer(),
-Text(
-category['name'] as String,
-maxLines: 2,
-overflow: TextOverflow.ellipsis,
-style: TextStyle(
-color: textColor,
-fontSize: 14,
-fontWeight: FontWeight.bold,
-),
-),
-const SizedBox(height: 5),
-Text(
-category['description'] as String,
-maxLines: 2,
-overflow: TextOverflow.ellipsis,
-style: TextStyle(
-color: subtitleColor,
-fontSize: 10,
-),
-),
-],
-),
-),
-);
-},
-
-                ),
-
-          const SizedBox(height: 25),
-          ],
+                const SizedBox(height: 25),
+              ],
+            ),
+          ),
         ),
       ),
-    ),
-    ),
     );
   }
 }
+
 
 class CategoryCoursesScreen extends StatelessWidget {
 final String categoryName;
@@ -1158,6 +1233,7 @@ borderRadius: BorderRadius.circular(17),
 }
 }
 
+
 class LevelSelectionScreen extends StatelessWidget {
   final String courseName;
 
@@ -1181,6 +1257,7 @@ class LevelSelectionScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 25),
+
             const Text(
               'Seviyeni Belirle',
               style: TextStyle(
@@ -1189,7 +1266,9 @@ class LevelSelectionScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const SizedBox(height: 10),
+
             const Text(
               'Öğrenme yolculuğuna hangi seviyeden başlamak istersin?',
               style: TextStyle(
@@ -1197,7 +1276,56 @@ class LevelSelectionScreen extends StatelessWidget {
                 fontSize: 15,
               ),
             ),
-            const SizedBox(height: 35),
+
+            const SizedBox(height: 25),
+
+            if (courseName == 'SQL Server')
+              Card(
+                color: primaryColor.withValues(alpha: 0.13),
+                margin: const EdgeInsets.only(bottom: 25),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                  side: BorderSide(
+                    color: primaryColor.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.all(16),
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0x338D7CF6),
+                    child: Icon(
+                      Icons.install_desktop_rounded,
+                      color: primaryColor,
+                    ),
+                  ),
+                  title: const Text(
+                    'Kuruluma Başla',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    'SQL Server ve SSMS kurulum rehberini incele.',
+                    style: TextStyle(
+                      color: Colors.white70,
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    color: Colors.white70,
+                    size: 16,
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SqlSetupGuideScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ),
 
             _levelCard(
               context,
@@ -1285,6 +1413,214 @@ class LevelSelectionScreen extends StatelessWidget {
     );
   }
 }
+
+
+class SqlSetupGuideScreen extends StatelessWidget {
+  const SqlSetupGuideScreen({super.key});
+
+  Widget guideStep(
+      int number,
+      String title,
+      String description,
+      IconData icon,
+      ) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CircleAvatar(
+            backgroundColor: primaryColor.withValues(alpha: 0.2),
+            child: Text(
+              '$number',
+              style: const TextStyle(
+                color: primaryColor,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(icon, color: primaryColor, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 9),
+                Text(
+                  description,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: darkColor,
+      appBar: AppBar(
+        backgroundColor: darkColor,
+        foregroundColor: Colors.white,
+        title: const Text('SQL Server Kurulum Rehberi'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Text(
+            'Kuruluma Hoş Geldin!',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          const SizedBox(height: 10),
+
+          const Text(
+            'SQL derslerinde uygulama yapabilmek için '
+                'bilgisayarına gerekli programları kurmalısın.',
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 14,
+              height: 1.5,
+            ),
+          ),
+
+          const SizedBox(height: 24),
+
+          guideStep(
+            1,
+            'SQL Server Nedir?',
+            'SQL Server, Microsoft tarafından geliştirilen '
+                'bir ilişkisel veritabanı yönetim sistemidir. '
+                'Verileri saklamak, düzenlemek ve sorgulamak için kullanılır.',
+            Icons.storage_rounded,
+          ),
+
+          guideStep(
+            2,
+            'SQL Server Developer Kurulumu',
+            'Microsoft SQL Server resmi indirme sayfasından '
+                'Developer sürümünü indir. Kurulum sırasında '
+                'Database Engine Services bileşeninin seçili '
+                'olduğundan emin ol. Kurulumu tamamla.',
+            Icons.download_rounded,
+          ),
+
+          guideStep(
+            3,
+            'SSMS Kurulumu',
+            'SQL Server Management Studio (SSMS), '
+                'veritabanlarını yönetmek ve SQL komutlarını '
+                'yazmak için kullanılan arayüz programıdır. '
+                'Microsoft resmi SSMS indirme sayfasından indirip kur.',
+            Icons.desktop_windows_rounded,
+          ),
+
+          guideStep(
+            4,
+            'SQL Server Bağlantısı',
+            'SSMS programını aç. Server type bölümünde '
+                'Database Engine seçili olsun. Server name alanına '
+                'kurulumuna göre localhost veya .\\SQLEXPRESS yaz. '
+                'Authentication bölümünde Windows Authentication '
+                'seçeneğini kullanarak Connect butonuna bas.',
+            Icons.link_rounded,
+          ),
+
+          guideStep(
+            5,
+            'İlk Veritabanını Oluştur',
+            'Bağlantı başarılı olduğunda New Query butonuna bas. '
+                'Aşağıdaki komutu yaz ve Execute butonuna tıkla:',
+            Icons.code_rounded,
+          ),
+
+          Container(
+            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.only(bottom: 20),
+            decoration: BoxDecoration(
+              color: Colors.black.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: primaryColor.withValues(alpha: 0.4),
+              ),
+            ),
+            child: const SelectableText(
+              'CREATE DATABASE LearnifyDB;\n'
+                  'GO',
+              style: TextStyle(
+                color: Color(0xFF8DDBBD),
+                fontSize: 15,
+                height: 1.6,
+              ),
+            ),
+          ),
+
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: const Color(0x334CAF83),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.check_circle_outline,
+                  color: Color(0xFF4CAF83),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Tebrikler! Kurulumunu tamamladıktan sonra '
+                        'Kolay Seviye derslerine geçerek SQL öğrenmeye başlayabilirsin.',
+                    style: TextStyle(
+                      color: Colors.white,
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+}
+
 class SqlServerCourseScreen extends StatelessWidget {
   final String levelTitle;
 
@@ -1332,6 +1668,46 @@ class SqlServerCourseScreen extends StatelessWidget {
     'Öğrenci Otomasyonu Projesi',
   ];
 
+  Future<Map<String, dynamic>> loadCourseProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final allLessons = [
+      ...easyLessons,
+      ...mediumLessons,
+      ...hardLessons,
+    ];
+
+    int completedLessons = 0;
+    int attemptedQuizzes = 0;
+    int totalQuizScore = 0;
+
+    for (final lesson in allLessons) {
+      final tasks = prefs.getStringList('sql_tasks_$lesson') ?? [];
+
+      if (tasks.isNotEmpty && tasks.every((task) => task == 'true')) {
+        completedLessons++;
+      }
+
+      final quizKey = 'sql_quiz_last_$lesson';
+
+      if (prefs.containsKey(quizKey)) {
+        attemptedQuizzes++;
+        totalQuizScore += prefs.getInt(quizKey) ?? 0;
+      }
+    }
+
+    final averageQuiz = attemptedQuizzes > 0
+        ? (totalQuizScore / attemptedQuizzes).round()
+        : 0;
+
+    return {
+      'completed': completedLessons,
+      'total': allLessons.length,
+      'quizzes': attemptedQuizzes,
+      'average': averageQuiz,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     List<String> lessons;
@@ -1364,7 +1740,9 @@ class SqlServerCourseScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const SizedBox(height: 8),
+
             const Text(
               'Konuları sırayla öğrenerek SQL Server becerilerini geliştir.',
               style: TextStyle(
@@ -1372,7 +1750,162 @@ class SqlServerCourseScreen extends StatelessWidget {
                 fontSize: 14,
               ),
             ),
-            const SizedBox(height: 22),
+
+            const SizedBox(height: 18),
+
+            FutureBuilder<Map<String, dynamic>>(
+              future: loadCourseProgress(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return const Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+
+                final progress = snapshot.data!;
+                final completed = progress['completed'] as int;
+                final total = progress['total'] as int;
+                final quizzes = progress['quizzes'] as int;
+                final average = progress['average'] as int;
+
+                final percentage = completed / total;
+
+                return Container(
+                  padding: const EdgeInsets.all(18),
+                  margin: const EdgeInsets.only(bottom: 18),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: primaryColor.withValues(alpha: 0.3),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Kurs İlerlemen',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 14),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Tamamlanan Dersler',
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13,
+                            ),
+                          ),
+                          Text(
+                            '$completed / $total',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 9),
+
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: LinearProgressIndicator(
+                          value: percentage,
+                          minHeight: 9,
+                          backgroundColor: Colors.white12,
+                          valueColor: const AlwaysStoppedAnimation<Color>(
+                            primaryColor,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Text(
+                        '%${(percentage * 100).round()} tamamlandı',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                        ),
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(
+                                  Icons.quiz_outlined,
+                                  color: primaryColor,
+                                  size: 22,
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '$quizzes / $total',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const Text(
+                                  'Çözülen Quiz',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Icon(
+                                  Icons.bar_chart_rounded,
+                                  color: primaryColor,
+                                  size: 22,
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '%$average',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const Text(
+                                  'Quiz Ortalaması',
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
 
             Expanded(
               child: ListView.builder(
@@ -1427,13 +1960,13 @@ class SqlServerCourseScreen extends StatelessWidget {
                 },
               ),
             ),
-
           ],
         ),
       ),
     );
   }
 }
+
 class SqlLessonScreen extends StatelessWidget {
 final String lessonTitle;
 final int lessonNumber;
@@ -1951,6 +2484,163 @@ List<Map<String, String>> get lessonContent {
         },
       ];
 }
+
+String get lessonExample {
+  final examples = <String, String>{
+    'Veritabanı Nedir?':
+    'SELECT DB_NAME() AS VeritabaniAdi;',
+
+    'Tablo, Satır ve Sütun Kavramları':
+    'SELECT * FROM Ogrenciler;',
+
+    'SQL Nedir?':
+    'SELECT Ad, Soyad FROM Ogrenciler;',
+
+    'SQL Server Nedir?':
+    'SELECT @@VERSION;',
+
+    'SQL Server Management Studio (SSMS)':
+    'SELECT name FROM sys.databases;',
+
+    'İlk Veritabanımızı Oluşturalım':
+    'CREATE DATABASE OkulDB;\nGO\nUSE OkulDB;',
+
+    'CREATE DATABASE Komutu':
+    'CREATE DATABASE OkulDB;\nGO',
+
+    'CREATE TABLE Komutu':
+    'CREATE TABLE Ogrenciler (\n'
+        '  Id INT PRIMARY KEY,\n'
+        '  Ad NVARCHAR(50),\n'
+        '  Yas INT\n'
+        ');',
+
+    'Veri Türleri':
+    'CREATE TABLE Ogrenciler (\n'
+        '  Id INT,\n'
+        '  Ad NVARCHAR(50),\n'
+        '  NotOrtalamasi DECIMAL(4,2),\n'
+        '  DogumTarihi DATE\n'
+        ');',
+
+    'INSERT INTO Komutu':
+    "INSERT INTO Ogrenciler (Id, Ad, Yas)\n"
+        "VALUES (1, N'Ayşe', 20);",
+
+    'SELECT Komutu':
+    'SELECT * FROM Ogrenciler;',
+
+    'WHERE Komutu':
+    'SELECT * FROM Ogrenciler\n'
+        'WHERE Yas > 18;',
+
+    'ORDER BY Komutu':
+    'SELECT * FROM Ogrenciler\n'
+        'ORDER BY Ad ASC;',
+
+    'DISTINCT Komutu':
+    'SELECT DISTINCT Sehir\n'
+        'FROM Ogrenciler;',
+
+    'UPDATE Komutu':
+    "UPDATE Ogrenciler\n"
+        "SET Ad = N'Zeynep'\n"
+        "WHERE Id = 1;",
+
+    'DELETE Komutu':
+    'DELETE FROM Ogrenciler\n'
+        'WHERE Id = 1;',
+
+    'LIKE Operatörü':
+    "SELECT * FROM Ogrenciler\n"
+        "WHERE Ad LIKE N'A%';",
+
+    'IN ve BETWEEN Operatörleri':
+    "SELECT * FROM Ogrenciler\n"
+        "WHERE Sehir IN (N'Ankara', N'İzmir');\n\n"
+        'SELECT * FROM Ogrenciler\n'
+        'WHERE Yas BETWEEN 18 AND 25;',
+
+    'COUNT, SUM ve AVG Fonksiyonları':
+    'SELECT COUNT(*) AS OgrenciSayisi,\n'
+        'SUM(Not) AS NotToplami,\n'
+        'AVG(Not) AS NotOrtalamasi\n'
+        'FROM Ogrenciler;',
+
+    'MIN ve MAX Fonksiyonları':
+    'SELECT MIN(Not) AS EnDusukNot,\n'
+        'MAX(Not) AS EnYuksekNot\n'
+        'FROM Ogrenciler;',
+
+    'GROUP BY Komutu':
+    'SELECT Sehir, COUNT(*) AS OgrenciSayisi\n'
+        'FROM Ogrenciler\n'
+        'GROUP BY Sehir;',
+
+    'HAVING Komutu':
+    'SELECT Sehir, COUNT(*) AS OgrenciSayisi\n'
+        'FROM Ogrenciler\n'
+        'GROUP BY Sehir\n'
+        'HAVING COUNT(*) > 2;',
+
+    'JOIN İşlemleri':
+    'SELECT Ogrenciler.Ad, Bolumler.BolumAdi\n'
+        'FROM Ogrenciler\n'
+        'INNER JOIN Bolumler\n'
+        'ON Ogrenciler.BolumId = Bolumler.Id;',
+
+    'Alt Sorgular (Subquery)':
+    'SELECT * FROM Ogrenciler\n'
+        'WHERE Not > (\n'
+        '  SELECT AVG(Not) FROM Ogrenciler\n'
+        ');',
+
+    'İleri Seviye JOIN İşlemleri':
+    'SELECT * FROM Ogrenciler\n'
+        'LEFT JOIN Bolumler\n'
+        'ON Ogrenciler.BolumId = Bolumler.Id;',
+
+    'VIEW Kullanımı':
+    'CREATE VIEW OgrenciListesi AS\n'
+        'SELECT Id, Ad FROM Ogrenciler;\n'
+        'GO\n'
+        'SELECT * FROM OgrenciListesi;',
+
+    'Stored Procedures':
+    'CREATE PROCEDURE TumOgrenciler\n'
+        'AS\n'
+        'BEGIN\n'
+        '  SELECT * FROM Ogrenciler;\n'
+        'END;\n'
+        'GO\n'
+        'EXEC TumOgrenciler;',
+
+    'Transaction İşlemleri':
+    'BEGIN TRANSACTION;\n'
+        'UPDATE Ogrenciler\n'
+        'SET Not = 90\n'
+        'WHERE Id = 1;\n'
+        'COMMIT TRANSACTION;',
+
+    'Index Kavramı':
+    'CREATE INDEX IX_Ogrenciler_Ad\n'
+        'ON Ogrenciler(Ad);',
+
+    'Öğrenci Otomasyonu Projesi':
+    'CREATE DATABASE OgrenciOtomasyonu;\n'
+        'GO\n'
+        'USE OgrenciOtomasyonu;\n'
+        'GO\n'
+        'CREATE TABLE Ogrenciler (\n'
+        '  Id INT PRIMARY KEY,\n'
+        '  Ad NVARCHAR(50),\n'
+        '  Soyad NVARCHAR(50)\n'
+        ');',
+  };
+
+  return examples[lessonTitle] ?? 'SELECT * FROM Ogrenciler;';
+}
+
 @override
 Widget build(BuildContext context) {
 return Scaffold(
@@ -1986,6 +2676,43 @@ const SizedBox(height: 20),
       content['description']!,
     ),
   ),
+
+  const SizedBox(height: 10),
+
+  const Text(
+    'SQL Kod Örneği',
+    style: TextStyle(
+      color: Colors.white,
+      fontSize: 22,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+
+  const SizedBox(height: 12),
+
+  Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(18),
+    margin: const EdgeInsets.only(bottom: 20),
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.3),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(
+        color: primaryColor.withValues(alpha: 0.4),
+      ),
+    ),
+    child: SelectableText(
+      lessonExample,
+      style: const TextStyle(
+        color: Color(0xFF8DDBBD),
+        fontSize: 14,
+        height: 1.7,
+        fontFamily: 'monospace',
+      ),
+    ),
+  ),
+
+  const SizedBox(height: 10),
 
   const SizedBox(height: 15),
 
@@ -2134,8 +2861,64 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
   int score = 0;
   int? selectedAnswer;
 
+  int bestScore = 0;
+  int lastScore = 0;
+
+  bool isLoading = true;
+  bool resultSaved = false;
+
   List<Map<String, dynamic>> get questions {
     return SqlLessonActivityInfo.getQuestions(widget.lessonTitle);
+  }
+
+  String get bestScoreKey =>
+      'sql_quiz_best_${widget.lessonTitle}';
+
+  String get lastScoreKey =>
+      'sql_quiz_last_${widget.lessonTitle}';
+
+  @override
+  void initState() {
+    super.initState();
+    loadQuizProgress();
+  }
+
+  Future<void> loadQuizProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    if (!mounted) return;
+
+    setState(() {
+      bestScore = prefs.getInt(bestScoreKey) ?? 0;
+      lastScore = prefs.getInt(lastScoreKey) ?? 0;
+      isLoading = false;
+    });
+  }
+
+  Future<void> saveQuizResult() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final percentage = questions.isEmpty
+        ? 0
+        : (score / questions.length * 100).round();
+
+    await prefs.setInt(lastScoreKey, percentage);
+
+    if (percentage > bestScore) {
+      await prefs.setInt(bestScoreKey, percentage);
+    }
+
+    if (!mounted) return;
+
+    setState(() {
+      lastScore = percentage;
+
+      if (percentage > bestScore) {
+        bestScore = percentage;
+      }
+
+      resultSaved = true;
+    });
   }
 
   void selectAnswer(int index) {
@@ -2150,7 +2933,13 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
     });
   }
 
-  void nextQuestion() {
+  Future<void> nextQuestion() async {
+    if (currentQuestion == questions.length - 1) {
+      await saveQuizResult();
+    }
+
+    if (!mounted) return;
+
     setState(() {
       currentQuestion++;
       selectedAnswer = null;
@@ -2162,11 +2951,27 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
       currentQuestion = 0;
       score = 0;
       selectedAnswer = null;
+      resultSaved = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (isLoading) {
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
+    }
+
+    if (questions.isEmpty) {
+      return const Card(
+        child: Padding(
+          padding: EdgeInsets.all(18),
+          child: Text('Bu ders için henüz soru eklenmemiş.'),
+        ),
+      );
+    }
+
     if (currentQuestion >= questions.length) {
       return buildResult();
     }
@@ -2197,7 +3002,7 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
                   ),
                 ),
                 Text(
-                  'Soru ${currentQuestion + 1}/5',
+                  'Soru ${currentQuestion + 1}/${questions.length}',
                   style: const TextStyle(
                     color: Colors.white70,
                     fontSize: 13,
@@ -2245,10 +3050,12 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
 
               if (selectedAnswer != null && isCorrect) {
                 borderColor = Colors.greenAccent;
-                backgroundColor = Colors.green.withValues(alpha: 0.12);
+                backgroundColor =
+                    Colors.green.withValues(alpha: 0.12);
               } else if (isSelected && !isCorrect) {
                 borderColor = Colors.redAccent;
-                backgroundColor = Colors.red.withValues(alpha: 0.12);
+                backgroundColor =
+                    Colors.red.withValues(alpha: 0.12);
               }
 
               return Padding(
@@ -2340,7 +3147,8 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
   }
 
   Widget buildResult() {
-    final percentage = (score / questions.length * 100).round();
+    final percentage =
+    (score / questions.length * 100).round();
 
     return Card(
       color: Colors.white.withValues(alpha: 0.08),
@@ -2379,6 +3187,35 @@ class _SqlQuizCardState extends State<SqlQuizCard> {
               style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 16,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    'En yüksek puanın: %$bestScore',
+                    style: const TextStyle(
+                      color: Colors.greenAccent,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Son puanın: %$lastScore',
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(height: 20),
@@ -3550,6 +4387,234 @@ class _SqlCodePracticeCardState
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+class DailyGoalCard extends StatefulWidget {
+  final bool isDark;
+
+  const DailyGoalCard({
+    super.key,
+    required this.isDark,
+  });
+
+  @override
+  State<DailyGoalCard> createState() => _DailyGoalCardState();
+}
+
+class _DailyGoalCardState extends State<DailyGoalCard> {
+  static const int dailyGoalSeconds = 30 * 60;
+
+  int studySeconds = 0;
+  bool isRunning = false;
+  Timer? studyTimer;
+
+  String dateKey = '';
+
+  String getTodayKey() {
+    final now = DateTime.now();
+    return '${now.year}_${now.month}_${now.day}';
+  }
+
+  String get storageKey => 'learnify_daily_study_$dateKey';
+
+  @override
+  void initState() {
+    super.initState();
+    dateKey = getTodayKey();
+    loadProgress();
+  }
+
+  Future<void> loadProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    final savedSeconds = prefs.getInt(storageKey) ?? 0;
+
+    if (!mounted) return;
+
+    setState(() {
+      studySeconds = savedSeconds;
+    });
+  }
+
+  Future<void> saveProgress() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(storageKey, studySeconds);
+  }
+
+  void toggleTimer() {
+    if (isRunning) {
+      studyTimer?.cancel();
+
+      setState(() {
+        isRunning = false;
+      });
+
+      saveProgress();
+      return;
+    }
+
+    setState(() {
+      isRunning = true;
+    });
+
+    studyTimer = Timer.periodic(
+      const Duration(seconds: 1),
+          (timer) {
+        if (!mounted) {
+          timer.cancel();
+          return;
+        }
+
+        if (dateKey != getTodayKey()) {
+          dateKey = getTodayKey();
+          studySeconds = 0;
+        }
+
+        setState(() {
+          studySeconds++;
+        });
+
+        if (studySeconds % 5 == 0) {
+          saveProgress();
+        }
+      },
+    );
+  }
+
+  String formatTime(int seconds) {
+    final minutes = seconds ~/ 60;
+    final remainingSeconds = seconds % 60;
+
+    return '${minutes.toString().padLeft(2, '0')}:'
+        '${remainingSeconds.toString().padLeft(2, '0')}';
+  }
+
+  @override
+  void dispose() {
+    studyTimer?.cancel();
+    saveProgress();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final progress =
+    (studySeconds / dailyGoalSeconds).clamp(0.0, 1.0);
+
+    final isCompleted = studySeconds >= dailyGoalSeconds;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFF8D7CF6),
+            Color(0xFF6256C9),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'GÜNLÜK HEDEFİN',
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            isCompleted
+                ? 'Harika! Günlük hedefini tamamladın!'
+                : 'Her gün biraz daha ilerle!',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Bugünkü öğrenme süren: ${formatTime(studySeconds)}',
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 15),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: LinearProgressIndicator(
+              value: progress,
+              minHeight: 10,
+              backgroundColor: Colors.white24,
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                '0 dakika',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 12,
+                ),
+              ),
+              Text(
+                '${(progress * 100).round()}% tamamlandı',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+              const Text(
+                '30 dakika',
+                style: TextStyle(
+                  color: Colors.white70,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 17),
+          SizedBox(
+            width: double.infinity,
+            child: ElevatedButton.icon(
+              onPressed: toggleTimer,
+              icon: Icon(
+                isRunning
+                    ? Icons.pause_rounded
+                    : Icons.play_arrow_rounded,
+              ),
+              label: Text(
+                isRunning
+                    ? 'Çalışmayı Durdur'
+                    : isCompleted
+                    ? 'Devam Et'
+                    : 'Çalışmaya Başla',
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: const Color(0xFF6256C9),
+                padding: const EdgeInsets.symmetric(vertical: 13),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(13),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
